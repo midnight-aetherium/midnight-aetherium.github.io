@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:13:23+08:00",
+ "updated": "2026-12-28T18:13:26+08:00",
  "items": [
   {
    "channel": "ph-markets",
@@ -42,6 +42,134 @@
    "date": "2026-12-27",
    "stamp": "2026-12-27_0524",
    "text": "## 📊 Markets briefing — Sun Dec 27\n**Bottom line:** Quiet holiday weekend. Stocks are parked near their highs after Thursday's half-day gain, and Bitcoin cooled a little after its Christmas pop above $50K. Mildly risk-on, very thin trade.\n**Stocks:** S&P 500 7,430.93 (+0.71%) · Nasdaq 25,187.15 (+0.63%) · Dow 50,539.15 (+0.86%) (Thu Dec 24 close)\n**Big tech:** Microsoft +1.4% · Alphabet +1.2% · Tesla -0.1% (Thu)\n**Crypto:** BTC $49,254 (-0.4%, 24h) · ETH $1,573 (flat)\n**Commodities:** Brent $90.80 (+0.17%) · Gold ~$3,647 (Thu)\n**FX & rates:** USD/PHP 64.24 (Dec 21) · EUR/USD ~1.07 · USD/JPY ~161.8 · US 10-yr 5.04%\n**On the calendar:** quiet Sunday. This week: Fed minutes Wed, jobless claims and China factory surveys Thu, markets shut for New Year's Day.\n-# Educational market commentary, not financial advice."
+  }
+ ],
+ "audio": [
+  {
+   "show": "news",
+   "date": "2026-12-28",
+   "title": "News Desk",
+   "seconds": 489,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-28.mp3"
+  },
+  {
+   "show": "market",
+   "date": "2026-12-28",
+   "title": "Market Desk",
+   "seconds": 283,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-28.mp3"
+  },
+  {
+   "show": "weekly",
+   "date": "2026-12-27",
+   "title": "Weekly Digest",
+   "seconds": 1000,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/weekly-2026-12-27.mp3"
+  },
+  {
+   "show": "news",
+   "date": "2026-12-27",
+   "title": "News Desk",
+   "seconds": 489,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-27.mp3"
+  },
+  {
+   "show": "market",
+   "date": "2026-12-27",
+   "title": "Market Desk",
+   "seconds": 254,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-27.mp3"
+  },
+  {
+   "show": "news",
+   "date": "2026-12-26",
+   "title": "News Desk",
+   "seconds": 514,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-26.mp3"
+  },
+  {
+   "show": "market",
+   "date": "2026-12-26",
+   "title": "Market Desk",
+   "seconds": 261,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-26.mp3"
+  },
+  {
+   "show": "news",
+   "date": "2026-12-25",
+   "title": "News Desk",
+   "seconds": 484,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-25.mp3"
+  },
+  {
+   "show": "market",
+   "date": "2026-12-25",
+   "title": "Market Desk",
+   "seconds": 264,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-25.mp3"
+  },
+  {
+   "show": "news",
+   "date": "2026-12-24",
+   "title": "News Desk",
+   "seconds": 453,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-24.mp3"
+  },
+  {
+   "show": "market",
+   "date": "2026-12-24",
+   "title": "Market Desk",
+   "seconds": 264,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-24.mp3"
+  },
+  {
+   "show": "news",
+   "date": "2026-12-23",
+   "title": "News Desk",
+   "seconds": 402,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-23.mp3"
+  },
+  {
+   "show": "market",
+   "date": "2026-12-23",
+   "title": "Market Desk",
+   "seconds": 287,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-23.mp3"
+  },
+  {
+   "show": "news",
+   "date": "2026-12-22",
+   "title": "News Desk",
+   "seconds": 523,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-22.mp3"
+  },
+  {
+   "show": "market",
+   "date": "2026-12-22",
+   "title": "Market Desk",
+   "seconds": 298,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-22.mp3"
+  },
+  {
+   "show": "weekly",
+   "date": "2026-12-20",
+   "title": "Weekly Digest",
+   "seconds": 862,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/weekly-2026-12-20.mp3"
+  },
+  {
+   "show": "weekly",
+   "date": "2026-12-13",
+   "title": "Weekly Digest",
+   "seconds": 1004,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/weekly-2026-12-13.mp3"
+  },
+  {
+   "show": "weekly",
+   "date": "2026-12-06",
+   "title": "Weekly Digest",
+   "seconds": 899,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/weekly-2026-12-06.mp3"
   }
  ]
 }
