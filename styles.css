@@ -1173,7 +1173,8 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focu
 .cal-grid .today { box-shadow: inset 0 -2px 0 var(--text-secondary); }
 .cal-key { margin-top: var(--space-3); font-size: var(--text-xs); color: var(--text-tertiary); display: flex; align-items: center; gap: var(--space-2); }
 .cal-key .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--accent-gold-soft); border: 1px solid var(--border-strong); flex: none; }
-@media (max-width: 900px) { .brief-layout { grid-template-columns: 1fr; } .brief-cal { position: static; order: -1; max-width: 360px; } }
+@media (max-width: 1000px) { .brief-layout { grid-template-columns: minmax(0, 1fr) 240px; } }
+@media (max-width: 760px) { .brief-layout { grid-template-columns: 1fr; } .brief-cal { position: static; order: -1; width: 100%; max-width: 340px; } }
 
 /* Discord call to action */
 .discord-cta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-4); }
@@ -1181,7 +1182,6 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focu
 
 .section[data-page]:not(#explore) { border-top: 0; padding-top: var(--space-8); }
 .cats.grid-c { display: flex; }
-@media (max-width: 900px) { .brief-cal { max-width: none; } }
 /* Keep the 8-link menu on one line at every width; it scrolls sideways if it must */
 .nav-inner { flex-wrap: nowrap; }
 .nav-links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
