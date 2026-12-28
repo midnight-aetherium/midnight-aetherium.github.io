@@ -88,6 +88,7 @@ function route(){
   let page=PAGES.includes(raw)?raw:'home',anchor=null;
   if(raw&&!PAGES.includes(raw)){const el=document.getElementById(raw);const host=el&&el.closest('[data-page]');if(host){page=host.dataset.page;anchor=el}}
   document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('on',el.dataset.page===page));
+  document.body.dataset.route=page;
   document.querySelectorAll('.nav-links a').forEach(a=>{a.getAttribute('href')==='#/'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
   document.title=page==='home'?'Midnight Aetherium':`${NAMES[page]} · Midnight Aetherium`;
   if(anchor){requestAnimationFrame(()=>anchor.scrollIntoView({block:'start'}));return}
