@@ -1182,3 +1182,10 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focu
 .section[data-page]:not(#explore) { border-top: 0; padding-top: var(--space-8); }
 .cats.grid-c { display: flex; }
 @media (max-width: 900px) { .brief-cal { max-width: none; } }
+/* Keep the 8-link menu on one line at every width; it scrolls sideways if it must */
+.nav-inner { flex-wrap: nowrap; }
+.nav-links { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a { white-space: nowrap; flex: 0 0 auto; }
+@media (max-width: 1100px) { .nav-links a { padding-inline: var(--space-2); } }
+@media (max-width: 960px) { .nav-brand .brand-text { display: none; } }
