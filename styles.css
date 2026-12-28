@@ -1200,3 +1200,12 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focu
 .player audio { width: 100%; height: 40px; color-scheme: dark; }
 .brief-main > .brief-day { margin-bottom: calc(var(--space-1) * -1); }
 @media (max-width: 860px) { .brief-top { grid-template-columns: 1fr; } .brief-cal { width: 100%; max-width: 340px; } }
+
+/* Subtitles above the player */
+.caption { min-height: 5.2em; padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: rgba(7, 11, 20, .72); border: 1px solid var(--border-subtle); display: grid; align-content: center; gap: 2px; }
+.caption[data-on="false"] { display: none; }
+.cap-sec { font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-gold); min-height: 1em; }
+.cap-text { font-size: var(--text-base); line-height: 1.45; color: var(--text-primary); }
+.player-meta { display: inline-flex; align-items: center; gap: var(--space-2); }
+.cc-btn { font: 600 .7rem/1 var(--font-mono); padding: .3rem .45rem; border-radius: 6px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-tertiary); cursor: pointer; }
+.cc-btn[aria-pressed="true"] { background: var(--accent-gold-soft); color: var(--accent-gold); }

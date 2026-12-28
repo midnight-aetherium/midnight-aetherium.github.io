@@ -136,7 +136,14 @@ const BS={cur:'news',day:null,month:null,picked:false};
 const AUDIO_SHOWS={news:['news','weekly'],markets:['market'],hobbies:[]};
 const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 const SAFE_AUDIO=/^https:\/\/midnight-aetherium\.github\.io\/briefing-audio\/[\w.-]+\.mp3$/;
-const player=a=>`<figure class="player"><figcaption><span class="player-title">${esc(a.title)}</span><span class="chip">${a.seconds?esc(mmss(a.seconds)):'audio'}</span></figcaption><audio controls preload="none" src="${esc(a.url)}"></audio></figure>`;
+const SAFE_VTT=/^https:\/\/midnight-aetherium\.github\.io\/briefing-audio\/[\w.-]+\.vtt$/;
+const player=a=>{const cc=SAFE_VTT.test(a.vtt||'');return `<figure class="player">${cc?`<div class="caption" data-on="true"><span class="cap-sec"></span><span class="cap-text">Press play: subtitles appear here.</span></div>`:''}<figcaption><span class="player-title">${esc(a.title)}</span><span class="player-meta">${cc?'<button type="button" class="cc-btn" aria-pressed="true" title="Subtitles on/off">CC</button>':''}<span class="chip">${a.seconds?esc(mmss(a.seconds)):'audio'}</span></span></figcaption><audio controls preload="none" crossorigin="anonymous" src="${esc(a.url)}">${cc?`<track kind="subtitles" srclang="en" label="English" src="${esc(a.vtt)}" default>`:''}</audio></figure>`};
+function wirePlayers(root){root.querySelectorAll('.player').forEach(fig=>{const au=fig.querySelector('audio'),tr=fig.querySelector('track'),cap=fig.querySelector('.caption');
+  au.addEventListener('play',()=>document.querySelectorAll('.player audio').forEach(o=>{if(o!==au)o.pause()}));
+  if(!tr||!cap)return;const sec=cap.querySelector('.cap-sec'),txt=cap.querySelector('.cap-text');
+  const show=()=>{const t=tr.track;t.mode='hidden';const c=t.activeCues&&t.activeCues[0];if(!c)return;const m=/^<v ([^>]*)>([\s\S]*)$/.exec(c.text);sec.textContent=m?m[1]:'';txt.textContent=(m?m[2]:c.text).replace(/<[^>]+>/g,'')};
+  tr.track.mode='hidden';tr.addEventListener('load',()=>{tr.track.mode='hidden'});tr.track.addEventListener('cuechange',show);
+  fig.querySelector('.cc-btn').addEventListener('click',e=>{const on=cap.dataset.on!=='true';cap.dataset.on=on;e.currentTarget.setAttribute('aria-pressed',on)})})}
 function renderBriefs(items,audio){
   audio=(audio||[]).filter(a=>SAFE_AUDIO.test(a.url||''));
   items=(items||[]).slice().sort((a,b)=>(b.stamp||'').localeCompare(a.stamp||''));
@@ -148,7 +155,7 @@ function renderBriefs(items,audio){
     if(!BS.month)BS.month=(BS.day||manilaToday()).slice(0,7);
     const shown=mine.filter(b=>b.date===BS.day);
     const here=sounds.filter(a=>a.date===BS.day);
-    $('briefaudio').innerHTML=here.length?`<p class="brief-day">Listen</p><div class="players">${here.map(player).join('')}</div>`:'';
+    $('briefaudio').innerHTML=here.length?`<p class="brief-day">Listen</p><div class="players">${here.map(player).join('')}</div>`:'';wirePlayers($('briefaudio'));
     box.innerHTML=shown.length?`<p class="brief-day">${esc(fmtLong(BS.day))}${BS.day===days[0]?' · latest':''}</p>`+shown.map(card).join(''):'<div class="brief"><p class="note">Nothing here yet. New editions appear as they are published.</p></div>';
     cal.innerHTML=calHTML(BS.month,new Set(days),BS.day);
     tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===BS.cur))};
