@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-29T00:01:12+08:00",
+ "updated": "2026-12-29T05:23:22+08:00",
  "items": [
+  {
+   "channel": "daily-news",
+   "date": "2026-12-29",
+   "stamp": "2026-12-29_0517",
+   "text": "## 🌍 Daily news — Tue Dec 29\n**Top stories:** Trump says the US struck military targets in Havana, reportedly hitting drone and missile sites. Wall Street slipped as the Cuba strikes and the new China chip law weighed on tech. At home, more Filipinos said life worsened in 2026 than in any year since 2021.\n**🇵🇭 Philippines**\n- SWS: 40% on average said life worsened in 2026, up from 29% in 2025; December reading eased to 36% (Philstar)\n- PSA: about 3.25 million families (10.8%) faced moderate to severe food insecurity (Philstar)\n- NBI probes vloggers over claims about Marcos's health; Sotto says Sara Duterte doesn't speak for the whole opposition (Philstar)\n- Courts suspend work from noon today; no tropical cyclone expected before year-end (GMA, Philstar)\n**🌐 World & US**\n- Trump says the US attacked military targets in Havana; more strikes not expected unless Cuba retaliates (Reuters, TheStreet)\n- Sheikh Hasina appeared at the India–Bangladesh border vowing to return despite a death sentence (Anadolu)\n- Iran says three more tankers hit sea mines near Hormuz; Russian strikes after a Christmas ceasefire killed at least 13 in Ukraine (Anadolu, BBC)\n**🤖 Tech & AI**\n- Jensen Huang says Nvidia will build frontier open AI models (ai.info)\n- SK hynix starts mass production of 32GB HBM4E memory ahead of schedule (ai.info)\n- Mistral discloses unauthorized access to some Vibe sandboxes (explainx.ai)\n**💼 Business & markets**\n- Midday Monday: S&P 500 −0.4% near 7,403, Nasdaq −0.7%, Dow −0.1%; final close n/a (TheStreet)\n- Chip stocks fell, rare-earth miners jumped; 10-yr yield ~5.03%, bitcoin ~$48,600 (−2.6%) (TheStreet, Reuters)\n- US goods trade deficit hit a record $162.7B in November (TheStreet)\n**🔬 Science**\n- AI helped produce a claimed proof of a 165-year-old math problem nobody yet fully understands (ScienceDaily)\n- Stool test caught 90% of colorectal cancers; a $60 blood test detects lung cancer (ScienceDaily)\n- NASA astronauts finished a 6-hour ISS spacewalk to fix the cooling system (Anadolu)\n**🏆 Sports**\n- Arsenal 1–1 Crystal Palace (Havertz; Disasi); Arsenal still top on 39 pts (Anadolu, Wikipedia)\n- João Pedro hat-trick in Chelsea's 3–1 win at Coventry (Wikipedia)\n- NBA: Spurs and Celtics lead their conferences; Dončić leads scoring at 36 ppg (Wikipedia)\n**🎮 Video games**\n- Intergalactic: The Heretic Prophet reportedly targeted for fall 2027, unconfirmed (GameGPU)\n- Take-Two files \"SixM\" trademarks in the UK and US (GameGPU)\n- Six free games on Steam this week (Screen Rant)\n**🎬 Movies & entertainment**\n- Avengers: Doomsday led Christmas weekend with $118M; $637M domestic, $1.5B+ global (Rotten Tomatoes)\n- Jumanji: Open World opened 2nd with $56M; Dune: Part Three at $156M domestic (Rotten Tomatoes)\n- Guadagnino's Artificial expands nationwide Jan 8 (Rotten Tomatoes)\n**💬 Gossip**\n- Quiet day. Year-end splits roundup: Nicole Scherzinger and Thom Evans, JoJo Siwa and Chris Hughes; Amanda Seyfried filed for divorce from Thomas Sadoski (PinkNews, People)\n-# Daily news digest. Summaries of reporting by the outlets named."
+  },
   {
    "channel": "hobby-firearms",
    "date": "2026-12-28",
@@ -69,6 +75,14 @@
   }
  ],
  "audio": [
+  {
+   "show": "news",
+   "date": "2026-12-29",
+   "title": "News Desk",
+   "seconds": 451,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-29.mp3",
+   "vtt": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-29.vtt"
+  },
   {
    "show": "news",
    "date": "2026-12-28",
