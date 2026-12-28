@@ -1224,7 +1224,7 @@ body::before {
   pointer-events: none;
   background-image:
     radial-gradient(ellipse 60% 55% at 50% 45%, rgba(7, 11, 20, 0.6), rgba(7, 11, 20, 0) 85%),
-    url("assets/bg-celestial-astrolabe.webp");
+    url("assets/bg-celestial-astrolabe.webp?v=2");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -1235,7 +1235,7 @@ body::before {
   body::before {
     background-image:
       radial-gradient(ellipse 70% 50% at 50% 50%, rgba(7, 11, 20, 0.55), rgba(7, 11, 20, 0) 85%),
-      url("assets/bg-celestial-astrolabe-portrait.webp");
+      url("assets/bg-celestial-astrolabe-portrait.webp?v=2");
   }
 }
 body[data-route="home"] { --bg-pattern-opacity: 1; }

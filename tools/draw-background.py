@@ -1,5 +1,6 @@
 """Celestial Astrolabe & Navy Rose background, original procedural artwork.
-Usage: python3 draw.py W H out.png  (renders a PNG; convert to WebP afterwards)."""
+Usage: python3 draw-background.py W H out.png roses.png  (renders a PNG; convert to WebP afterwards).
+roses.png = the engraved navy roses artwork, transparent cut-out."""
 import math, random, sys
 import cairocffi as cairo
 import numpy as np, cv2
@@ -143,12 +144,10 @@ if portrait:
     astrolabe(W*.95, H*.1, 520*S, .55); astrolabe(W*.02, H*.88, 430*S, .45)
     compass(W*.12, H*.2, 130*S, .5, .2); compass(W*.88, H*.72, 110*S, .45, .5)
     for c in [(W*.3, H*.07, 160*S, 6), (W*.75, H*.45, 140*S, 5), (W*.18, H*.55, 120*S, 5), (W*.62, H*.93, 150*S, 6)]: constellation(*c)
-    rose(W*.06, H*.035, 120*S, .6); rose(W*.97, H*.97, 135*S, 3.6); rose(W*-.01, H*.5, 90*S, -.3)
 else:
     astrolabe(W*.06, H*.12, 560*S, .55); astrolabe(W*.97, H*.92, 600*S, .5); astrolabe(W*.83, H*.08, 260*S, .35)
     compass(W*.92, H*.36, 120*S, .5, .3); compass(W*.1, H*.82, 140*S, .5, .1)
     for c in [(W*.32, H*.1, 200*S, 6), (W*.62, H*.16, 160*S, 5), (W*.28, H*.9, 180*S, 6), (W*.7, H*.86, 150*S, 5), (W*.5, H*.5, 220*S, 4)]: constellation(*c, a=.38 if c[0] == W*.5 else .5)
-    rose(W*.015, H*.6, 125*S, -.4); rose(W*.985, H*.6, 115*S, 3.0); rose(W*.5, H*1.02, 95*S, 1.57); rose(W*.985, H*-.01, 100*S, 2.2); rose(W*.01, H*1.0, 105*S, -1.0)
 
 # ---------- composite ----------
 art = np.ndarray((H, W, 4), np.uint8, surf.get_data())  # premultiplied BGRA
@@ -158,5 +157,28 @@ out = base[..., :3].astype(np.float32) * (1 - alpha) + art[..., :3].astype(np.fl
 d = np.sqrt(((xx / (W/4) - .5) * 1.6)**2 + ((yy / (H/4) - .5) * 1.6)**2)
 v = cv2.resize((0.78 + 0.22 * np.clip(d, 0, 1)).astype(np.float32), (W, H))
 out *= v[..., None]
+# 2) the engraved navy roses (transparent cut-out) on top, at the corners
+ROSES = sys.argv[4] if len(sys.argv) > 4 else None
+if ROSES:
+    rz = cv2.imread(ROSES, cv2.IMREAD_UNCHANGED).astype(np.float32)   # BGRA, 1344x756
+    def place(img, x, y):
+        global out
+        h, w = img.shape[:2]
+        x0, y0, x1, y1 = max(0, x), max(0, y), min(W, x + w), min(H, y + h)
+        if x1 <= x0 or y1 <= y0: return
+        part = img[y0 - y:y1 - y, x0 - x:x1 - x]
+        a = part[..., 3:4] / 255 * 0.92
+        out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - a) + part[..., :3] * 0.95 * a
+    if not portrait:
+        place(cv2.resize(rz, (W, H), interpolation=cv2.INTER_LANCZOS4), 0, 0)
+    else:
+        sx = 1344 / rz.shape[1]
+        def crop(x0, y0, x1, y1, scale):
+            c = rz[int(y0/sx):int(y1/sx), int(x0/sx):int(x1/sx)]
+            return cv2.resize(c, (int(c.shape[1]*scale*W/1080), int(c.shape[0]*scale*W/1080)), interpolation=cv2.INTER_LANCZOS4)
+        tr = crop(825, 0, 1344, 370, 1.15); tl = crop(0, 30, 410, 430, 1.0)
+        bl = crop(0, 395, 480, 756, 1.15); br = crop(830, 365, 1344, 756, 1.15)
+        place(tl, 0, int(H*.2)); place(tr, W - tr.shape[1], 0)
+        place(br, W - br.shape[1], int(H*.62)); place(bl, 0, H - bl.shape[0])
 cv2.imwrite(OUT, np.clip(out, 0, 255).astype(np.uint8))
 print("wrote", OUT)
