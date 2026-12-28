@@ -1212,7 +1212,7 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focu
 
 /* ==========================================================================
    14. CELESTIAL ASTROLABE & NAVY ROSE — AMBIENT BACKGROUND LAYER
-   (original artwork drawn for the site: assets/bg-celestial-astrolabe*.webp)
+   (chart and roses artwork composited onto a navy sky: assets/bg-celestial-astrolabe*.webp; tools/draw-background.py)
    ========================================================================== */
 :root { --bg-pattern-opacity: 0.8; }   /* tuned to this artwork, which is already dark: 0.5 subtle … 1 rich */
 body { position: relative; min-height: 100vh; isolation: isolate; }
@@ -1224,21 +1224,36 @@ body::before {
   pointer-events: none;
   background-image:
     radial-gradient(ellipse 60% 55% at 50% 45%, rgba(7, 11, 20, 0.6), rgba(7, 11, 20, 0) 85%),
-    url("assets/bg-celestial-astrolabe.webp?v=2");
+    url("assets/bg-celestial-astrolabe.webp?v=3");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
   opacity: var(--bg-pattern-opacity);
   transition: opacity 400ms var(--ease-out);
 }
+/* Sharper copies for big or high-density screens: 4K for wide screens over 2600 px or with 1.5x pixels, 1440x2560 for phones with 2x pixels */
+@media (min-width: 2600px), (min-width: 1400px) and (min-resolution: 1.5dppx) {
+  body::before {
+    background-image:
+      radial-gradient(ellipse 60% 55% at 50% 45%, rgba(7, 11, 20, 0.6), rgba(7, 11, 20, 0) 85%),
+      url("assets/bg-celestial-astrolabe-4k.webp?v=3");
+  }
+}
 @media (max-aspect-ratio: 3/4) {
   body::before {
     background-image:
       radial-gradient(ellipse 70% 50% at 50% 50%, rgba(7, 11, 20, 0.55), rgba(7, 11, 20, 0) 85%),
-      url("assets/bg-celestial-astrolabe-portrait.webp?v=2");
+      url("assets/bg-celestial-astrolabe-portrait.webp?v=3");
   }
 }
-body[data-route="home"] { --bg-pattern-opacity: 1; }
+@media (max-aspect-ratio: 3/4) and (min-resolution: 2dppx) {
+  body::before {
+    background-image:
+      radial-gradient(ellipse 70% 50% at 50% 50%, rgba(7, 11, 20, 0.55), rgba(7, 11, 20, 0) 85%),
+      url("assets/bg-celestial-astrolabe-portrait-2x.webp?v=3");
+  }
+}
+body[data-route="home"] { --bg-pattern-opacity: 0.85; }
 body[data-route="briefings"] { --bg-pattern-opacity: 0.6; }
 
 /* Cards stay crisp over the texture: translucent fill + a little blur */

@@ -1,6 +1,6 @@
 """Celestial Astrolabe & Navy Rose background, original procedural artwork.
-Usage: python3 draw-background.py W H out.png roses.png  (renders a PNG; convert to WebP afterwards).
-roses.png = the engraved navy roses artwork, transparent cut-out."""
+Usage: python3 draw-background.py W H out.png roses.png chart.png  (renders a PNG; convert to WebP).
+roses.png and chart.png: the roses and gold chart artwork, upscaled 3x with OpenCV EDSR."""
 import math, random, sys
 import cairocffi as cairo
 import numpy as np, cv2
@@ -32,7 +32,7 @@ ctx = cairo.Context(surf)
 ctx.set_antialias(cairo.ANTIALIAS_BEST)
 
 # ---------- stars ----------
-for _ in range(int(900 * W * H / (2560 * 1440))):
+for _ in range(int(450 * W * H / (2560 * 1440))):
     x, y = rnd.uniform(0, W), rnd.uniform(0, H)
     r = rnd.choice([0.5, 0.6, 0.8, 1.0, 1.3, 1.7]) * S * 1.4
     ctx.arc(x, y, r, 0, 2*math.pi)
@@ -139,16 +139,7 @@ def rose(cx, cy, R, rot):
     ctx.restore()
 
 portrait = H > W
-# Heavy elements hug the edges so the centre stays calm behind text.
-if portrait:
-    astrolabe(W*.95, H*.1, 520*S, .55); astrolabe(W*.02, H*.88, 430*S, .45)
-    compass(W*.12, H*.2, 130*S, .5, .2); compass(W*.88, H*.72, 110*S, .45, .5)
-    for c in [(W*.3, H*.07, 160*S, 6), (W*.75, H*.45, 140*S, 5), (W*.18, H*.55, 120*S, 5), (W*.62, H*.93, 150*S, 6)]: constellation(*c)
-else:
-    astrolabe(W*.06, H*.12, 560*S, .55); astrolabe(W*.97, H*.92, 600*S, .5); astrolabe(W*.83, H*.08, 260*S, .35)
-    compass(W*.92, H*.36, 120*S, .5, .3); compass(W*.1, H*.82, 140*S, .5, .1)
-    for c in [(W*.32, H*.1, 200*S, 6), (W*.62, H*.16, 160*S, 5), (W*.28, H*.9, 180*S, 6), (W*.7, H*.86, 150*S, 5), (W*.5, H*.5, 220*S, 4)]: constellation(*c, a=.38 if c[0] == W*.5 else .5)
-
+CHART = sys.argv[5] if len(sys.argv) > 5 else None
 # ---------- composite ----------
 art = np.ndarray((H, W, 4), np.uint8, surf.get_data())  # premultiplied BGRA
 alpha = art[..., 3:4].astype(np.float32) / 255
@@ -158,6 +149,16 @@ d = np.sqrt(((xx / (W/4) - .5) * 1.6)**2 + ((yy / (H/4) - .5) * 1.6)**2)
 v = cv2.resize((0.78 + 0.22 * np.clip(d, 0, 1)).astype(np.float32), (W, H))
 out *= v[..., None]
 # 2) the engraved navy roses (transparent cut-out) on top, at the corners
+if CHART:
+    ch = cv2.imread(CHART).astype(np.float32)
+    if portrait:
+        ch = cv2.rotate(ch, cv2.ROTATE_90_CLOCKWISE)
+    ch = cv2.resize(ch, (W, H), interpolation=cv2.INTER_AREA if ch.shape[1] > W else cv2.INTER_LANCZOS4)
+    ch = np.clip(ch - 10, 0, 255)                       # drop the chart's near-black so only the gold adds
+    yy2, xx2 = np.mgrid[0:H, 0:W].astype(np.float32)
+    dc = np.sqrt(((xx2 / W - .5) * 2) ** 2 + ((yy2 / H - .5) * 2) ** 2)
+    weight = (0.45 + 0.55 * np.clip(dc / 1.1, 0, 1)) * 0.85   # calmer behind the text in the middle
+    out = out + ch * weight[..., None]
 ROSES = sys.argv[4] if len(sys.argv) > 4 else None
 if ROSES:
     rz = cv2.imread(ROSES, cv2.IMREAD_UNCHANGED).astype(np.float32)   # BGRA, 1344x756
