@@ -1151,7 +1151,6 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focu
 }
 
 /* Briefings: wide reading area + calendar */
-.brief-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: var(--space-6); align-items: start; }
 .brief-main { display: grid; gap: var(--space-4); }
 .brief-day { font-family: var(--font-mono); font-size: var(--text-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--accent-gold); }
 .brief .body { columns: 19rem; column-gap: var(--space-8); column-rule: 1px solid var(--border-subtle); }
@@ -1159,7 +1158,7 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focu
 .brief .body .grp { break-inside: avoid; margin-bottom: var(--space-3); }
 .brief .body .grp h4:first-child { margin-top: 0; }
 .brief .body > small.note { column-span: all; }
-.brief-cal { position: sticky; top: 84px; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
+.brief-cal { width: 280px; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--bg-surface); border: 1px solid var(--border-subtle); }
 .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
 .cal-head b { font-size: var(--text-sm); font-weight: 600; }
 .cal-nav { width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-primary); cursor: pointer; }
@@ -1173,8 +1172,7 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focu
 .cal-grid .today { box-shadow: inset 0 -2px 0 var(--text-secondary); }
 .cal-key { margin-top: var(--space-3); font-size: var(--text-xs); color: var(--text-tertiary); display: flex; align-items: center; gap: var(--space-2); }
 .cal-key .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--accent-gold-soft); border: 1px solid var(--border-strong); flex: none; }
-@media (max-width: 1000px) { .brief-layout { grid-template-columns: minmax(0, 1fr) 240px; } }
-@media (max-width: 760px) { .brief-layout { grid-template-columns: 1fr; } .brief-cal { position: static; order: -1; width: 100%; max-width: 340px; } }
+
 
 /* Discord call to action */
 .discord-cta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); flex-wrap: wrap; margin-bottom: var(--space-4); }
@@ -1189,3 +1187,16 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focu
 .nav-links a { white-space: nowrap; flex: 0 0 auto; }
 @media (max-width: 1100px) { .nav-links a { padding-inline: var(--space-2); } }
 @media (max-width: 960px) { .nav-brand .brand-text { display: none; } }
+
+/* Briefings v3: calendar beside the description, players above the posts */
+.brief-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-8); align-items: start; margin-bottom: var(--space-8); }
+.brief-top .brief-tabs { margin: var(--space-6) 0 0; }
+.brief-audio:not(:empty) { margin-bottom: var(--space-6); }
+.players { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-4); margin-top: var(--space-3); }
+.player { margin: 0; padding: var(--space-4); border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--accent-gold-soft), var(--bg-surface) 70%); border: 1px solid var(--border-strong); display: grid; gap: var(--space-3); }
+.player figcaption { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
+.player-title { font-weight: 600; }
+.player-title::before { content: "\25B6"; color: var(--accent-gold); margin-right: var(--space-2); font-size: .8em; }
+.player audio { width: 100%; height: 40px; color-scheme: dark; }
+.brief-main > .brief-day { margin-bottom: calc(var(--space-1) * -1); }
+@media (max-width: 860px) { .brief-top { grid-template-columns: 1fr; } .brief-cal { width: 100%; max-width: 340px; } }

@@ -133,25 +133,33 @@ function calHTML(month,has,sel){
   <p class="cal-key"><span class="dot"></span>Gold days have posts. The past week is kept.</p>`}
 const shiftMonth=(mo,n)=>{let [y,m]=mo.split('-').map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}return `${y}-${String(m).padStart(2,'0')}`};
 const BS={cur:'news',day:null,month:null,picked:false};
-function renderBriefs(items){
+const AUDIO_SHOWS={news:['news','weekly'],markets:['market'],hobbies:[]};
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const SAFE_AUDIO=/^https:\/\/midnight-aetherium\.github\.io\/briefing-audio\/[\w.-]+\.mp3$/;
+const player=a=>`<figure class="player"><figcaption><span class="player-title">${esc(a.title)}</span><span class="chip">${a.seconds?esc(mmss(a.seconds)):'audio'}</span></figcaption><audio controls preload="none" src="${esc(a.url)}"></audio></figure>`;
+function renderBriefs(items,audio){
+  audio=(audio||[]).filter(a=>SAFE_AUDIO.test(a.url||''));
   items=(items||[]).slice().sort((a,b)=>(b.stamp||'').localeCompare(a.stamp||''));
   const tabs=$('brieftabs'),box=$('briefs'),cal=$('briefcal');
   const draw=()=>{const sec=SECTIONS.find(x=>x[0]===BS.cur),mine=items.filter(b=>sec[2].includes(b.channel));
-    const days=[...new Set(mine.map(b=>b.date))].sort().reverse();
+    const sounds=audio.filter(a=>AUDIO_SHOWS[BS.cur].includes(a.show));
+    const days=[...new Set([...mine.map(b=>b.date),...sounds.map(a=>a.date)])].sort().reverse();
     if(!BS.picked||!days.includes(BS.day)){BS.day=days[0]||null;BS.month=null}
     if(!BS.month)BS.month=(BS.day||manilaToday()).slice(0,7);
     const shown=mine.filter(b=>b.date===BS.day);
+    const here=sounds.filter(a=>a.date===BS.day);
+    $('briefaudio').innerHTML=here.length?`<p class="brief-day">Listen</p><div class="players">${here.map(player).join('')}</div>`:'';
     box.innerHTML=shown.length?`<p class="brief-day">${esc(fmtLong(BS.day))}${BS.day===days[0]?' · latest':''}</p>`+shown.map(card).join(''):'<div class="brief"><p class="note">Nothing here yet. New editions appear as they are published.</p></div>';
     cal.innerHTML=calHTML(BS.month,new Set(days),BS.day);
     tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===BS.cur))};
   tabs.innerHTML=SECTIONS.map(x=>`<button type="button" data-k="${x[0]}">${x[1]}</button>`).join('');
   tabs.onclick=e=>{const k=e.target.closest('button');if(k){BS.cur=k.dataset.k;BS.picked=false;draw()}};
-  cal.onclick=e=>{const d=e.target.closest('[data-day]');if(d){BS.day=d.dataset.day;BS.picked=true;draw();if(innerWidth<900)box.scrollIntoView({behavior:'smooth'});return}
+  cal.onclick=e=>{const d=e.target.closest('[data-day]');if(d){BS.day=d.dataset.day;BS.picked=true;draw();$('briefaudio').scrollIntoView({behavior:'smooth',block:'start'});return}
     const m=e.target.closest('[data-month]');if(m){BS.month=shiftMonth(BS.month,+m.dataset.month);draw()}};
   draw();const up=items[0];$('briefupd').textContent=up?`Last updated ${fmtDate(up.date)}.`:''}
 let briefs=[];try{briefs=JSON.parse($('briefdata').textContent).map(b=>({channel:/news/i.test(b.title)?'daily-news':'market-briefing',date:'2026-12-27',stamp:'2026-12-27',text:b.text}))}catch(e){}
 renderBriefs(briefs);
-fetch('briefings/feed.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items)renderBriefs(j.items)}).catch(()=>{});
+fetch('briefings/feed.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items)renderBriefs(j.items,j.audio)}).catch(()=>{});
 
 /* ---------- Hero stars ---------- */
 const g=$('stars');if(g){let s='',seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
