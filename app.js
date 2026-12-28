@@ -130,7 +130,7 @@ function calHTML(month,has,sel){
   const title=first.toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
   return `<div class="cal-head"><button type="button" class="cal-nav" data-month="-1" aria-label="Previous month">&#8249;</button><b>${title}</b><button type="button" class="cal-nav" data-month="1" aria-label="Next month">&#8250;</button></div>
   <div class="cal-grid"><i>Mo</i><i>Tu</i><i>We</i><i>Th</i><i>Fr</i><i>Sa</i><i>Su</i>${cells}</div>
-  <p class="cal-key"><span class="dot"></span>Gold days have posts. The past week is kept.</p>`}
+  <p class="cal-key"><span class="dot"></span>Gold days have posts or recordings: the past week, plus four weekly recaps.</p>`}
 const shiftMonth=(mo,n)=>{let [y,m]=mo.split('-').map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}return `${y}-${String(m).padStart(2,'0')}`};
 const BS={cur:'news',day:null,month:null,picked:false};
 const AUDIO_SHOWS={news:['news','weekly'],markets:['market'],hobbies:[]};
