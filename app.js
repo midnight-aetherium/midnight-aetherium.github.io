@@ -37,13 +37,30 @@ const games=[
  {n:'Satisfactory',t:'Channel on Discord',a:sky('#1d6b7a','#0f2a3a')+`<circle cx="150" cy="46" r="30" fill="#7fd0c8" opacity=".35"/><circle cx="40" cy="30" r="10" fill="${GS}" opacity=".8"/><path d="M0 200 Q100 176 200 198 V260 H0Z" fill="#0b1f2c"/><g fill="#13384a" stroke="${G}" stroke-width="2"><rect x="24" y="140" width="56" height="60"/><rect x="112" y="124" width="64" height="76"/></g><rect x="40" y="110" width="12" height="30" fill="#13384a" stroke="${G}" stroke-width="2"/><rect x="150" y="96" width="12" height="28" fill="#13384a" stroke="${G}" stroke-width="2"/><path d="M80 176 H112" stroke="${G}" stroke-width="6"/><path d="M80 176 H112" stroke="${N}" stroke-width="2" stroke-dasharray="4 4"/><path d="M144 200 C150 220 120 236 60 240" stroke="${G}" stroke-width="6" fill="none"/><circle cx="46" cy="98" r="6" fill="#cfe9e6" opacity=".5"/><circle cx="156" cy="84" r="7" fill="#cfe9e6" opacity=".5"/>`},
  {n:'Star Citizen',t:'Channel on Discord',a:sky('#060b1c','#14204a')+starsSv(40)+`<circle cx="140" cy="210" r="90" fill="#2c4a8f"/><path d="M50 210 a90 90 0 0 1 180 0" fill="none" stroke="#7fa3e8" stroke-width="3" opacity=".6"/><g transform="translate(60 92) rotate(-14)"><path d="M0 20 L70 12 L96 20 L70 28Z" fill="#c9d2ea" stroke="${G}" stroke-width="1.5"/><path d="M34 14 L52 -6 L60 13Z M34 26 L52 46 L60 27Z" fill="#8f9bbf" stroke="${G}" stroke-width="1.5"/><path d="M0 16 L-24 20 L0 24Z" fill="${GS}"/><circle cx="74" cy="20" r="3" fill="${N}"/></g>`}
 ];
-const STATUS={'Project Zomboid':['online','Online'],'Palworld':['offline','Paused']};
-const CHIPS={'Project Zomboid':['Build 42.23','424 mods'],'Palworld':['Co-op','Next run TBD']};
-$('shelf').innerHTML=games.map(g=>{const st=STATUS[g.n],ch=CHIPS[g.n]||['Discord channel'];
-  return `<article class="poster-card"><div class="poster-frame"><svg viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Original cover art for ${esc(g.n)}">${g.a}</svg>${st?`<span class="badge badge--${st[0]} poster-badge">${st[1]}</span>`:''}</div><div class="poster-info"><h3>${esc(g.n)}</h3><div class="chip-row">${ch.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div></div></article>`}).join('');
-const shelf=$('shelf');
-document.querySelectorAll('.carousel-btn').forEach(btn=>btn.addEventListener('click',()=>shelf.scrollBy({left:Number(btn.dataset.scroll)*260,behavior:'smooth'})));
-shelf.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();shelf.scrollBy({left:(e.key==='ArrowRight'?1:-1)*260,behavior:'smooth'})}});
+const flow=$('flow'),dots=$('flowDots');
+flow.innerHTML=games.map((g,i)=>`<button class="cover" type="button" data-i="${i}" aria-label="${esc(g.n)}"><svg viewBox="0 0 200 260" role="img" aria-label="Original cover art for ${esc(g.n)}">${g.a}</svg></button>`).join('');
+dots.innerHTML=games.map(()=>'<i></i>').join('');
+const cards=[...flow.children],dotEls=[...dots.children];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=-1,raf=0,target=null,tmo=0;
+function layout(){raf=0;const r=flow.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;
+ cards.forEach((c,i)=>{const cr=c.getBoundingClientRect(),d=(cr.left+cr.width/2-mid)/cr.width,ad=Math.abs(d);
+  if(ad<bd){bd=ad;best=i}
+  if(!reduce){const rot=Math.max(-58,Math.min(58,-d*48)),z=-Math.min(ad,3)*90,sc=1-Math.min(ad,3)*.06;
+   c.style.transform=`translateZ(${z}px) rotateY(${rot}deg) scale(${sc})`}
+  c.style.zIndex=100-Math.round(ad*10);c.style.opacity=Math.max(.35,1-ad*.22)});
+ if(best!==cur){cur=best;cards.forEach((c,i)=>c.classList.toggle('is-center',i===cur));dotEls.forEach((d,i)=>d.classList.toggle('on',i===cur));
+  $('flowName').textContent=games[cur].n;$('flowNote').textContent=games[cur].t}}
+const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));target=i;clearTimeout(tmo);tmo=setTimeout(()=>target=null,700);cards[i].scrollIntoView({behavior:reduce?'auto':'smooth',inline:'center',block:'nearest'})};
+flow.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(layout)},{passive:true});
+addEventListener('resize',()=>{if(!raf)raf=requestAnimationFrame(layout)});
+flow.addEventListener('click',e=>{const c=e.target.closest('.cover');if(c)go(+c.dataset.i)});
+flow.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go((target??cur)+1)}if(e.key==='ArrowLeft'){e.preventDefault();go((target??cur)-1)}});
+document.querySelector('.flow-btn.prev').onclick=()=>go((target??cur)-1);
+document.querySelector('.flow-btn.next').onclick=()=>go((target??cur)+1);
+/* wheel: turn vertical wheel into one-step moves only while hovering the shelf with a horizontal-intent gesture */
+flow.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))return;if(e.shiftKey){e.preventDefault();go((target??cur)+(e.deltaY>0?1:-1))}},{passive:false});
+requestAnimationFrame(()=>{flow.scrollLeft=0;layout()});
 
 /* ---------- Discord map ---------- */
 const cats=[['Command Deck','Admins and moderators'],['Common Room','Welcome, rules, announcements, general chat and the help desk'],['News Room','The daily news briefing'],['The Library','Movies, TV series, audiobooks and music: new arrivals post here, plus a forum for requests'],['Simulation Deck','A channel for each game, with a Tarkov news thread'],['The Workshop','Firearms, Warhammer, Zoids, 3D printing and 3D art, with YouTube and news feeds in threads'],['Communications','Voice rooms: Game Room, Table-top Room, Mess Hall'],['Game Servers','A channel per game server: live notices and /restart for Project Zomboid'],["Jollymidnight's Homelab",'Homelab status alerts'],['Trading Floor I to VI','Daily market briefings and live price tickers']];
@@ -64,8 +81,8 @@ function tickRestart(){
 tickRestart();setInterval(tickRestart,30e3);
 
 /* ---------- Router: #/servers pages; #join-pz style anchors open their page and scroll ---------- */
-const PAGES=['home','servers','media','homelab','hobbies','briefings','downloads','discord'];
-const NAMES={home:'Home',servers:'Game servers',media:'Films & audiobooks',homelab:'Homelab',hobbies:'Hobbies',briefings:'Daily briefings',downloads:'Downloads',discord:'Discord'};
+const PAGES=['home','briefings','discord','downloads','servers','hobbies','homelab','media'];
+const NAMES={home:'Home',servers:'Game servers',media:'Media',homelab:'Homelab',hobbies:'Hobbies',briefings:'Briefings',downloads:'Downloads',discord:'Discord'};
 function route(){
   const raw=location.hash.replace(/^#\/?/,'').split('?')[0];
   let page=PAGES.includes(raw)?raw:'home',anchor=null;
@@ -75,6 +92,7 @@ function route(){
   document.title=page==='home'?'Midnight Aetherium':`${NAMES[page]} · Midnight Aetherium`;
   if(anchor){requestAnimationFrame(()=>anchor.scrollIntoView({block:'start'}));return}
   window.scrollTo(0,0);
+  if(page==='hobbies')requestAnimationFrame(()=>{flow.scrollLeft=0;layout()});
   const head=document.querySelector(`section[data-page="${page}"] h2`);
   if(head&&page!=='home'){head.setAttribute('tabindex','-1');head.focus({preventScroll:true})}
 }
@@ -89,30 +107,48 @@ const SAFE_HOST=/^https:\/\/([a-z0-9-]+\.)*(reddit\.com|youtube\.com|youtu\.be)\
 const inline=s=>{const links=[];s=String(s).replace(/\[([^\]]+)\]\(<?(https:\/\/[^)\s>]+)>?\)/g,(m,t,u)=>{links.push([t,u]);return `\u0000${links.length-1}\u0000`});
   let h=esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
   return h.replace(/\u0000(\d+)\u0000/g,(m,i)=>{const [t,u]=links[+i];return SAFE_HOST.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t)}</a>`:esc(t)})};
-const md=t=>{let out='',inList=false;for(const raw of t.split('\n')){const l=raw.trim();if(!l)continue;
+const md=t=>{let out='',inList=false,grp=false;for(const raw of t.split('\n')){const l=raw.trim();if(!l)continue;
   if(l.startsWith('- ')){if(!inList){out+='<ul>';inList=true}out+=`<li>${inline(l.slice(2))}</li>`;continue}
   if(inList){out+='</ul>';inList=false}
   if(l.startsWith('## '))continue;
-  if(l.startsWith('-# '))out+=`<small class="note">${inline(l.slice(3))}</small>`;
-  else if(/^\*\*[^*]+\*\*$/.test(l))out+=`<h4>${esc(l.slice(2,-2))}</h4>`;
+  if(l.startsWith('-# ')){if(grp){out+='</div>';grp=false}out+=`<small class="note">${inline(l.slice(3))}</small>`}
+  else if(/^\*\*[^*]+\*\*$/.test(l)){out+=(grp?'</div>':'')+`<div class="grp"><h4>${esc(l.slice(2,-2))}</h4>`;grp=true}
   else out+=`<p>${inline(l)}</p>`}
-  return out+(inList?'</ul>':'')};
+  return out+(inList?'</ul>':'')+(grp?'</div>':'')};
 const SECTIONS=[['news','News',['daily-news']],['markets','Markets',['market-briefing','us-markets','ph-markets','crypto-weekend','fundamentals']],['hobbies','Hobbies',['hobby-warhammer','hobby-zoids','hobby-tarkov','hobby-firearms','firearms-news']]];
 const LABEL={'daily-news':'Daily news','market-briefing':'Markets briefing','us-markets':'US market close','ph-markets':'PSE (Philippines)','crypto-weekend':'Crypto weekend','fundamentals':'Weekly fundamentals','hobby-warhammer':'Warhammer','hobby-zoids':'Zoids','hobby-tarkov':'Escape from Tarkov','hobby-firearms':'Firearms','firearms-news':'Firearms news'};
 const fmtDate=d=>{try{return new Date(d+'T12:00:00+08:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}catch(e){return d}};
 const card=b=>`<article class="brief"><h3>${esc(LABEL[b.channel]||b.channel)} <time datetime="${esc(b.date)}">${esc(fmtDate(b.date))}</time></h3><div class="body">${md(b.text)}</div></article>`;
+const fmtLong=d=>{try{return new Date(d+'T12:00:00+08:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}catch(e){return d}};
+const manilaToday=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
+function calHTML(month,has,sel){
+  const [y,m]=month.split('-').map(Number),first=new Date(Date.UTC(y,m-1,1)),days=new Date(Date.UTC(y,m,0)).getUTCDate();
+  const lead=(first.getUTCDay()+6)%7,today=manilaToday();
+  let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
+  for(let d=1;d<=days;d++){const iso=`${month}-${String(d).padStart(2,'0')}`,cls=[iso===today?'today':'',iso===sel?'sel':''].join(' ').trim();
+    cells+=has.has(iso)?`<button type="button" data-day="${iso}" class="${cls}" aria-pressed="${iso===sel}" aria-label="${esc(fmtLong(iso))}">${d}</button>`:`<span class="${cls}">${d}</span>`}
+  const title=first.toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
+  return `<div class="cal-head"><button type="button" class="cal-nav" data-month="-1" aria-label="Previous month">&#8249;</button><b>${title}</b><button type="button" class="cal-nav" data-month="1" aria-label="Next month">&#8250;</button></div>
+  <div class="cal-grid"><i>Mo</i><i>Tu</i><i>We</i><i>Th</i><i>Fr</i><i>Sa</i><i>Su</i>${cells}</div>
+  <p class="cal-key"><span class="dot"></span>Gold days have posts. The past week is kept.</p>`}
+const shiftMonth=(mo,n)=>{let [y,m]=mo.split('-').map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}return `${y}-${String(m).padStart(2,'0')}`};
+const BS={cur:'news',day:null,month:null,picked:false};
 function renderBriefs(items){
   items=(items||[]).slice().sort((a,b)=>(b.stamp||'').localeCompare(a.stamp||''));
-  const tabs=$('brieftabs'),box=$('briefs');let cur='news';
-  const draw=()=>{const sec=SECTIONS.find(x=>x[0]===cur);const mine=items.filter(b=>sec[2].includes(b.channel));
-    const latest=[],seen=new Set();for(const b of mine){if(!seen.has(b.channel)){seen.add(b.channel);latest.push(b)}}
-    const older=mine.filter(b=>!latest.includes(b));
-    box.innerHTML=(latest.length?latest.map(card).join(''):'<p class="note">Nothing here yet. New editions appear as they are published.</p>')
-      +(older.length?`<details class="older"><summary>Earlier this week (${older.length})</summary><div class="briefs">${older.map(card).join('')}</div></details>`:'');
-    tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===cur))};
+  const tabs=$('brieftabs'),box=$('briefs'),cal=$('briefcal');
+  const draw=()=>{const sec=SECTIONS.find(x=>x[0]===BS.cur),mine=items.filter(b=>sec[2].includes(b.channel));
+    const days=[...new Set(mine.map(b=>b.date))].sort().reverse();
+    if(!BS.picked||!days.includes(BS.day)){BS.day=days[0]||null;BS.month=null}
+    if(!BS.month)BS.month=(BS.day||manilaToday()).slice(0,7);
+    const shown=mine.filter(b=>b.date===BS.day);
+    box.innerHTML=shown.length?`<p class="brief-day">${esc(fmtLong(BS.day))}${BS.day===days[0]?' · latest':''}</p>`+shown.map(card).join(''):'<div class="brief"><p class="note">Nothing here yet. New editions appear as they are published.</p></div>';
+    cal.innerHTML=calHTML(BS.month,new Set(days),BS.day);
+    tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===BS.cur))};
   tabs.innerHTML=SECTIONS.map(x=>`<button type="button" data-k="${x[0]}">${x[1]}</button>`).join('');
-  tabs.onclick=e=>{const k=e.target.closest('button');if(k){cur=k.dataset.k;draw()}};draw();
-  const up=items[0];$('briefupd').textContent=up?`Last updated ${fmtDate(up.date)}.`:''}
+  tabs.onclick=e=>{const k=e.target.closest('button');if(k){BS.cur=k.dataset.k;BS.picked=false;draw()}};
+  cal.onclick=e=>{const d=e.target.closest('[data-day]');if(d){BS.day=d.dataset.day;BS.picked=true;draw();if(innerWidth<900)box.scrollIntoView({behavior:'smooth'});return}
+    const m=e.target.closest('[data-month]');if(m){BS.month=shiftMonth(BS.month,+m.dataset.month);draw()}};
+  draw();const up=items[0];$('briefupd').textContent=up?`Last updated ${fmtDate(up.date)}.`:''}
 let briefs=[];try{briefs=JSON.parse($('briefdata').textContent).map(b=>({channel:/news/i.test(b.title)?'daily-news':'market-briefing',date:'2026-12-27',stamp:'2026-12-27',text:b.text}))}catch(e){}
 renderBriefs(briefs);
 fetch('briefings/feed.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items)renderBriefs(j.items)}).catch(()=>{});
