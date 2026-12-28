@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 
@@ -27,44 +27,21 @@
       <p class="hero-sub">A bulwark in the night sky for friends: private game servers, a self-hosted homelab, the hobbies behind them, and a Discord server where it all comes together.</p>
       <div class="hero-actions"><a class="btn btn-primary" href="#join-pz">Join a game server</a><a class="btn btn-ghost" href="#/discord">Find us on Discord</a></div>
     </div>
-    <svg class="station" viewBox="0 0 600 600" role="img" aria-label="A gold-ringed station shaped like a navy rose, floating among stars">
+    <svg class="station" viewBox="0 0 600 600" role="img" aria-label="Midnight Aetherium emblem: a navy and gold rose-shaped citadel with a gold spire, circled by a gold orbit among stars">
     <defs>
-      <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d4af64" stop-opacity=".35"/><stop offset="1" stop-color="#d4af64" stop-opacity="0"/></radialGradient>
-      <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34569f"/><stop offset="1" stop-color="#16285a"/></linearGradient>
-      <linearGradient id="petalLit" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b6fbf"/><stop offset="1" stop-color="#22397a"/></linearGradient>
-      <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8f"/><stop offset="1" stop-color="#c99a2e"/></linearGradient>
+      <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#d4af64" stop-opacity=".32"/><stop offset="1" stop-color="#d4af64" stop-opacity="0"/></radialGradient>
     </defs>
     <g fill="#eef1f8" id="stars"></g>
     <circle cx="300" cy="300" r="250" fill="url(#glow)"/>
-    <!-- far orbit with docking lights -->
+    <!-- far orbit with docking lights, turning slowly behind the emblem -->
     <g class="spin">
-      <ellipse cx="300" cy="300" rx="262" ry="96" fill="none" stroke="#24325f" stroke-width="2" transform="rotate(-18 300 300)"/>
-      <circle cx="548" cy="222" r="5" fill="#d4af64"/><circle cx="54" cy="378" r="4" fill="#f1d58a"/>
+      <ellipse cx="300" cy="300" rx="272" ry="100" fill="none" stroke="#24325f" stroke-width="2" transform="rotate(-18 300 300)"/>
+      <circle cx="558" cy="219" r="5" fill="#d4af64"/><circle cx="44" cy="381" r="4" fill="#f1d58a"/>
     </g>
-    <!-- back ring half -->
-    <path d="M78 330 A228 74 -12 0 1 522 270" fill="none" stroke="url(#gold)" stroke-width="10" opacity=".55"/>
-    <!-- outer leaves (gold) -->
-    <path d="M168 360 C110 330 96 270 120 236 C150 262 190 300 208 344 Z" fill="url(#gold)" stroke="#0b1430" stroke-width="5" stroke-linejoin="round"/>
-    <path d="M432 360 C490 330 504 270 480 236 C450 262 410 300 392 344 Z" fill="url(#gold)" stroke="#0b1430" stroke-width="5" stroke-linejoin="round"/>
-    <!-- lower petals -->
-    <path d="M186 380 C170 300 214 248 300 240 C386 248 430 300 414 380 C380 430 340 452 300 456 C260 452 220 430 186 380 Z" fill="url(#petal)" stroke="#d4af64" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M300 456 C268 420 256 384 262 344" fill="none" stroke="#d4af64" stroke-width="4"/>
-    <path d="M300 456 C332 420 344 384 338 344" fill="none" stroke="#d4af64" stroke-width="4"/>
-    <!-- side petals -->
-    <path d="M206 330 C186 268 214 206 270 186 C262 236 262 290 286 336 C258 352 226 350 206 330 Z" fill="url(#petalLit)" stroke="#d4af64" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M394 330 C414 268 386 206 330 186 C338 236 338 290 314 336 C342 352 374 350 394 330 Z" fill="url(#petal)" stroke="#d4af64" stroke-width="6" stroke-linejoin="round"/>
-    <!-- bud (habitat core) -->
-    <path d="M300 140 C352 162 372 214 358 266 C346 312 254 312 242 266 C228 214 248 162 300 140 Z" fill="url(#petalLit)" stroke="#d4af64" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M300 178 C330 188 340 212 330 232 C318 254 284 250 276 230 C270 212 282 196 304 200 C318 204 318 220 306 222" fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
-    <!-- habitat windows -->
-    <g fill="#f1d58a"><circle cx="262" cy="384" r="5"/><circle cx="286" cy="398" r="5"/><circle cx="314" cy="398" r="5"/><circle cx="338" cy="384" r="5"/><circle cx="232" cy="300" r="4"/><circle cx="368" cy="300" r="4"/></g>
-    <!-- front ring half -->
-    <path d="M522 270 A228 74 -12 0 1 78 330" fill="none" stroke="url(#gold)" stroke-width="10"/>
-    <g fill="#0b1430"><rect x="140" y="336" width="14" height="6" rx="2" transform="rotate(-12 147 339)"/><rect x="444" y="300" width="14" height="6" rx="2" transform="rotate(-12 451 303)"/></g>
-    <!-- antenna spire -->
-    <path d="M300 140 L300 82" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/><circle cx="300" cy="76" r="8" fill="#f1d58a"/>
     <!-- shadow on the void -->
-    <ellipse cx="300" cy="520" rx="130" ry="14" fill="#060b1c" opacity=".7"/>
+    <ellipse cx="300" cy="532" rx="140" ry="14" fill="#060b1c" opacity=".7"/>
+    <!-- the emblem artwork (assets/emblem.webp, 1106x1076) -->
+    <image class="emblem" href="assets/emblem.webp?v=1" x="76" y="82" width="448" height="436" preserveAspectRatio="xMidYMid meet"/>
   </svg>
   </div>
   <div class="status-strip" aria-label="Quick status">
