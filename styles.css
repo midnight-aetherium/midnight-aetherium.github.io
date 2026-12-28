@@ -1214,7 +1214,7 @@ h1[tabindex="-1"]:focus, h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focu
    14. CELESTIAL ASTROLABE & NAVY ROSE — AMBIENT BACKGROUND LAYER
    (chart and roses artwork composited onto a navy sky: assets/bg-celestial-astrolabe*.webp; tools/draw-background.py)
    ========================================================================== */
-:root { --bg-pattern-opacity: 0.8; }   /* tuned to this artwork, which is already dark: 0.5 subtle … 1 rich */
+:root { --bg-pattern-opacity: 0.5; }   /* tuned to this artwork, which is already dark: 0.35 quiet … 0.55 rich */
 body { position: relative; min-height: 100vh; isolation: isolate; }
 body::before {
   content: "";
@@ -1253,13 +1253,13 @@ body::before {
       url("assets/bg-celestial-astrolabe-portrait-2x.webp?v=3");
   }
 }
-body[data-route="home"] { --bg-pattern-opacity: 0.85; }
-body[data-route="briefings"] { --bg-pattern-opacity: 0.6; }
+body[data-route="home"] { --bg-pattern-opacity: 0.55; }
+body[data-route="briefings"] { --bg-pattern-opacity: 0.35; }
 
 /* Cards stay crisp over the texture: translucent fill + a little blur */
 .card, .service-card, .topo-node, .check-step, .stepper li, .status-item, .stat-box,
 .panel, .brief, .brief-cal, .cats div, .dl-sections > a, .player, .copy-row {
-  background-color: rgba(13, 20, 36, 0.82);
+  background-color: rgba(13, 20, 36, 0.9);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
 }
