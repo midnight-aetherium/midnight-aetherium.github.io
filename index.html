@@ -287,6 +287,12 @@ ol.steps b{display:block}
 <style>
 .briefs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:22px;margin-top:26px}
 .brief h3{font-size:19px;color:var(--goldsoft)}
+.brief h3 small{font-family:Figtree,sans-serif;font-size:13px;color:var(--soft);font-weight:500;margin-left:6px}
+.brief .body a{color:var(--gold)}
+.brieftabs{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.brieftabs button{font:inherit;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line,#33405e);background:transparent;color:var(--ink);cursor:pointer}
+.brieftabs button[aria-pressed="true"]{background:var(--gold);color:#0b1020;border-color:var(--gold)}
+details.older{margin-top:22px}details.older summary{cursor:pointer;color:var(--gold);font-weight:700}
 .brief .body{font-size:15px}
 .brief .body p{margin:0 0 .5em}
 .brief .body ul{margin:.2em 0 .7em;padding-left:1.2em}
@@ -298,8 +304,11 @@ ol.steps b{display:block}
 <section class="band" id="briefings" data-page="briefings"><div class="wrap">
   <a class="crumb" href="#/">&larr; Home</a>
   <h2>Daily briefings</h2>
-  <p class="lead">Written each morning by an automated newsroom on the homelab and posted to Discord: a markets briefing and a news digest. The latest editions are below; every day's lands in the Trading Floor and News Room channels.</p>
+  <p class="lead">Written by an automated newsroom on the homelab and posted to Discord: the morning news digest, market reads (markets briefing, US and PSE closes, weekend crypto, weekly fundamentals) and daily picks for the hobby channels. The latest editions are below, with the past week underneath.</p>
+  <div class="brieftabs" id="brieftabs" role="toolbar" aria-label="Briefing sections"></div>
   <div class="briefs" id="briefs"></div>
+  <p class="note" id="briefupd"></p>
+  <p class="note">Market posts are educational commentary, not financial advice. News items summarise reporting by the outlets named.</p>
 
 </div></section>
 
@@ -460,7 +469,10 @@ const cats=[['Command Deck','Admins and moderators'],['Common Room','Welcome, ru
 $('cats').innerHTML=cats.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
 
 /* tiny Markdown for the briefing text: ## heading, **bold**, - bullets, -# small print */
-const inline=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+const SAFE_HOST=/^https:\/\/([a-z0-9-]+\.)*(reddit\.com|youtube\.com|youtu\.be)\//i;
+const inline=s=>{const links=[];s=String(s).replace(/\[([^\]]+)\]\(<?(https:\/\/[^)\s>]+)>?\)/g,(m,t,u)=>{links.push([t,u]);return `\u0000${links.length-1}\u0000`});
+  let h=esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  return h.replace(/\u0000(\d+)\u0000/g,(m,i)=>{const [t,u]=links[+i];return SAFE_HOST.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t)}</a>`:esc(t)})};
 const md=t=>{let out='',inList=false;for(const raw of t.split('\n')){const l=raw.trim();if(!l)continue;
   if(l.startsWith('- ')){if(!inList){out+='<ul>';inList=true}out+=`<li>${inline(l.slice(2))}</li>`;continue}
   if(inList){out+='</ul>';inList=false}
@@ -469,8 +481,25 @@ const md=t=>{let out='',inList=false;for(const raw of t.split('\n')){const l=raw
   else if(/^\*\*[^*]+\*\*$/.test(l))out+=`<h4>${esc(l.slice(2,-2))}</h4>`;
   else out+=`<p>${inline(l)}</p>`}
   return out+(inList?'</ul>':'')};
-let briefs=[];try{briefs=JSON.parse($('briefdata').textContent)}catch(e){}
-$('briefs').innerHTML=briefs.map(b=>`<article class="card brief"><h3>${esc(b.title)}</h3><div class="body">${md(b.text)}</div></article>`).join('');
+const SECTIONS=[['news','News',['daily-news']],['markets','Markets',['market-briefing','us-markets','ph-markets','crypto-weekend','fundamentals']],['hobbies','Hobbies',['hobby-warhammer','hobby-zoids','hobby-tarkov','hobby-firearms','firearms-news']]];
+const LABEL={'daily-news':'Daily news','market-briefing':'Markets briefing','us-markets':'US market close','ph-markets':'PSE (Philippines)','crypto-weekend':'Crypto weekend','fundamentals':'Weekly fundamentals','hobby-warhammer':'Warhammer','hobby-zoids':'Zoids','hobby-tarkov':'Escape from Tarkov','hobby-firearms':'Firearms','firearms-news':'Firearms news'};
+const fmtDate=d=>{try{return new Date(d+'T12:00:00+08:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}catch(e){return d}};
+const card=b=>`<article class="card brief"><h3>${esc(LABEL[b.channel]||b.channel)} <small>${esc(fmtDate(b.date))}</small></h3><div class="body">${md(b.text)}</div></article>`;
+function renderBriefs(items){
+  items=(items||[]).slice().sort((a,b)=>(b.stamp||'').localeCompare(a.stamp||''));
+  const tabs=$('brieftabs'),box=$('briefs');let cur='news';
+  const draw=()=>{const sec=SECTIONS.find(x=>x[0]===cur);const mine=items.filter(b=>sec[2].includes(b.channel));
+    const latest=[],seen=new Set();for(const b of mine){if(!seen.has(b.channel)){seen.add(b.channel);latest.push(b)}}
+    const older=mine.filter(b=>!latest.includes(b));
+    box.innerHTML=(latest.length?latest.map(card).join(''):'<p class="note">Nothing here yet. New editions appear as they are published.</p>')
+      +(older.length?`<details class="older"><summary>Earlier this week (${older.length})</summary><div class="briefs">${older.map(card).join('')}</div></details>`:'');
+    tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===cur))};
+  tabs.innerHTML=SECTIONS.map(x=>`<button type="button" data-k="${x[0]}">${x[1]}</button>`).join('');
+  tabs.onclick=e=>{const k=e.target.closest('button');if(k){cur=k.dataset.k;draw()}};draw();
+  const up=items[0];$('briefupd').textContent=up?`Last updated ${fmtDate(up.date)}.`:''}
+let briefs=[];try{briefs=JSON.parse($('briefdata').textContent).map(b=>({channel:/news/i.test(b.title)?'daily-news':'market-briefing',date:'2026-12-27',stamp:'2026-12-27',text:b.text}))}catch(e){}
+renderBriefs(briefs);
+fetch('briefings/feed.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items)renderBriefs(j.items)}).catch(()=>{});
 
 /* stars */
 const g=$('stars');let s='';let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
