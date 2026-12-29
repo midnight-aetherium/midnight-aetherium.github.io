@@ -1,6 +1,59 @@
 {
- "updated": "2026-12-30T05:22:28+08:00",
+ "updated": "2026-12-30T05:29:55+08:00",
  "items": [
+  {
+   "channel": "market-briefing",
+   "date": "2026-12-30",
+   "stamp": "2026-12-30_0526",
+   "text": "## 📊 Markets briefing — Wed Dec 30 · after Tuesday's US close\n**Bottom line:** Risk-off. The US 10-year yield pushed above 5% and chip/AI stocks stayed under pressure; the dollar hit a new 2026 high while gold, oil and Bitcoin fell ahead of today's Fed minutes.\n**Stocks:** S&P 500 7,393.32 (-0.35%) · Nasdaq 24,936.33 (-0.61%) · Dow 50,455.94 (-0.05%) · VIX 15.51 (calm)\n**Big tech:** Alphabet -1.59% after disclosing a hack of Gemini model code ([Benzinga](<https://www.benzinga.com/markets/equities/26/12/64485821/stock-market-today-alphabet-gemini-hack-cybersecurity-up>)) · Nvidia -1.23% · Meta -0.97% · all seven lower\n**Chips & rare earths:** chipmakers slid on yields and AI nerves; rare-earth miners rallied on fears of Chinese export curbs, though China has announced none ([StockTitan](<https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026>))\n**Crypto:** BTC $47,956 (-2.1%) · ETH $1,535 (-2.5%) · ETH/BTC slightly lower ([Economies.com](<https://www.economies.com/crypto/news/bitcoin-falls-below-48-000-amid-rising-treasury-yields-and-declining-risk-appetite-51405>))\n**Commodities:** Brent $86.85 (-3.7%, partly a futures roll) · Gold $3,553 (-1.4%) · Silver $41.32 (-1.4%) · nat gas & copper n/a\n**FX & rates:** USD/PHP 64.28 ([Manila Bulletin](<https://mb.com.ph/2026/12/29/philippine-markets-wrap-2026-stocks-climb-peso-hits-record-low>)) · EUR/USD 1.0628 · USD/JPY 162.72 · DXY 106.69, 2026 high ([FXStreet](<https://www.fxstreet.com/news/gold-price-sinks-below-3-600-as-us-dollar-hits-fresh-2026-high-202612291809>)) · US 10-yr 5.07% · weak 7-yr auction ([RTTNews](<https://www.rttnews.com/3725924/seven-year-note-auction-attracts-below-average-demand.aspx>))\n**On the calendar:** Chicago PMI today · Fed minutes 2pm NY (Thu 3am Manila) · jobless claims Thu · US markets shut Fri for New Year's Day ([Gotrade](<https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-28/>))\n-# Data: [FMP](<https://site.financialmodelingprep.com/>) · [Yahoo Finance](<https://finance.yahoo.com/quote/%5EGSPC>)\n-# Educational market commentary, not financial advice.",
+   "refs": [
+    "Benzinga. (2026, December 29). *Alphabet slips on Gemini hack, cyber stocks rally: Stock market today*. https://www.benzinga.com/markets/equities/26/12/64485821/stock-market-today-alphabet-gemini-hack-cybersecurity-up",
+    "Economies.com. (2026, December 29). *Bitcoin falls below $48,000 amid rising Treasury yields and declining risk appetite*. https://www.economies.com/crypto/news/bitcoin-falls-below-48-000-amid-rising-treasury-yields-and-declining-risk-appetite-51405",
+    "Financial Modeling Prep. (2026). *End-of-day index, stock, crypto, commodity, forex and Treasury data* [Data set]. Retrieved December 30, 2026, from https://site.financialmodelingprep.com/",
+    "FXStreet. (2026, December 29). *Gold price sinks below $3,600 as US Dollar hits fresh 2026 high*. https://www.fxstreet.com/news/gold-price-sinks-below-3-600-as-us-dollar-hits-fresh-2026-high-202612291809",
+    "Gotrade. (2026, December 28). *FOMC minutes Dec 30, US stocks in the final week of 2026*. https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-28/",
+    "Manila Bulletin. (2026, December 29). *Philippine markets wrap 2026: Stocks climb, peso hits record low*. https://mb.com.ph/2026/12/29/philippine-markets-wrap-2026-stocks-climb-peso-hits-record-low",
+    "RTTNews. (2026, December 29). *Seven-year note auction attracts below average demand*. https://www.rttnews.com/3725924/seven-year-note-auction-attracts-below-average-demand.aspx",
+    "StockTitan. (2026, December 29). *Stock market today live, December 29, 2026: Chip stocks fall further in afternoon trading*. https://www.stocktitan.net/articles/stock-market-today-live-december-29-2026",
+    "Yahoo Finance. (2026). *S&P 500 (^GSPC)* [Data set]. Retrieved December 30, 2026, from https://finance.yahoo.com/quote/%5EGSPC"
+   ],
+   "events": [
+    {
+     "date": "2026-12-30",
+     "time": "22:45",
+     "title": "US Chicago PMI (December)",
+     "tag": "Economy",
+     "url": "https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-28/"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "03:00",
+     "title": "Fed minutes (December 8-9 meeting)",
+     "tag": "Central bank",
+     "url": "https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-28/"
+    },
+    {
+     "date": "2026-12-31",
+     "time": "21:30",
+     "title": "US weekly jobless claims",
+     "tag": "Economy",
+     "url": "https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-28/"
+    },
+    {
+     "date": "2027-01-01",
+     "title": "US stock markets closed for New Year's Day",
+     "tag": "Holiday",
+     "url": "https://www.heygotrade.com/en/news/weekly-economic-outlook-2026-12-28/"
+    },
+    {
+     "date": "2027-01-28",
+     "time": "03:00",
+     "title": "Fed rate decision (January 27 meeting)",
+     "tag": "Central bank",
+     "url": "https://www.fxstreet.com/news/gold-price-sinks-below-3-600-as-us-dollar-hits-fresh-2026-high-202612291809"
+    }
+   ]
+  },
   {
    "channel": "daily-news",
    "date": "2026-12-30",
@@ -261,6 +314,14 @@
    "seconds": 448,
    "url": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-30.mp3",
    "vtt": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-30.vtt"
+  },
+  {
+   "show": "market",
+   "date": "2026-12-30",
+   "title": "Market Desk",
+   "seconds": 263,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-30.mp3",
+   "vtt": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-30.vtt"
   },
   {
    "show": "news",
