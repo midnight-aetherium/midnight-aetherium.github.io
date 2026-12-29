@@ -104,7 +104,9 @@ addEventListener('hashchange',route);route();
 
 /* ---------- Briefings ---------- */
 /* tiny Markdown for the briefing text: ## heading, **bold**, - bullets, -# small print */
-const SAFE_HOST=/^https:\/\/([a-z0-9-]+\.)*(reddit\.com|youtube\.com|youtu\.be)\//i;
+/* Source links: any public https page, except private or internal places (same rules as the worker's check) */
+const BLOCK_HOST=/(^|\.)(claude\.ai|anthropic\.com|docs\.google\.com|drive\.google\.com|notion\.so|notion\.site|discord\.gg|discord\.com|discordapp\.com|ts\.net|bit\.ly|t\.co|tinyurl\.com|goo\.gl|ow\.ly|is\.gd|buff\.ly|cutt\.ly|rebrand\.ly)$|\.(home|local|lan|internal|localhost)$|^localhost$|^[\d.]+$|^\[/i;
+const SAFE_HOST={test:u=>{try{const x=new URL(u);return x.protocol==='https:'&&!x.username&&!BLOCK_HOST.test(x.hostname)&&!/^\/jollymidnight24\b/i.test(x.hostname==='github.com'?x.pathname:'')}catch(e){return false}}};
 const inline=s=>{const links=[];s=String(s).replace(/\[([^\]]+)\]\(<?(https:\/\/[^)\s>]+)>?\)/g,(m,t,u)=>{links.push([t,u]);return `\u0000${links.length-1}\u0000`});
   let h=esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<em>$2</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
   return h.replace(/\u0000(\d+)\u0000/g,(m,i)=>{const [t,u]=links[+i];return SAFE_HOST.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(t)}</a>`:esc(t)})};
