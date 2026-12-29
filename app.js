@@ -82,14 +82,18 @@ tickRestart();setInterval(tickRestart,30e3);
 
 /* ---------- Router: #/servers pages; #join-pz style anchors open their page and scroll ---------- */
 const PAGES=['home','briefings','discord','downloads','servers','hobbies','homelab','media'];
-const NAMES={home:'Home',servers:'Game servers',media:'Media',homelab:'Homelab',hobbies:'Hobbies',briefings:'Briefings',downloads:'Downloads',discord:'Discord'};
+const NAMES={refs:'References',home:'Home',servers:'Game servers',media:'Media',homelab:'Homelab',hobbies:'Hobbies',briefings:'Briefings',downloads:'Downloads',discord:'Discord'};
 function route(){
   const raw=location.hash.replace(/^#\/?/,'').split('?')[0];
   let page=PAGES.includes(raw)?raw:'home',anchor=null;
-  if(raw&&!PAGES.includes(raw)){const el=document.getElementById(raw);const host=el&&el.closest('[data-page]');if(host){page=host.dataset.page;anchor=el}}
+  let refsId=null;
+  if(raw.startsWith('refs/')){refsId=decodeURIComponent(raw.slice(5));page='refs'}
+  else if(raw&&!PAGES.includes(raw)){const el=document.getElementById(raw);const host=el&&el.closest('[data-page]');if(host){page=host.dataset.page;anchor=el}}
   document.querySelectorAll('[data-page]').forEach(el=>el.classList.toggle('on',el.dataset.page===page));
   document.body.dataset.route=page;
-  document.querySelectorAll('.nav-links a').forEach(a=>{a.getAttribute('href')==='#/'+page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  const navPage=page==='refs'?'briefings':page;
+  document.querySelectorAll('.nav-links a').forEach(a=>{a.getAttribute('href')==='#/'+navPage?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  if(refsId&&window.renderRefs)window.renderRefs(refsId);
   document.title=page==='home'?'Midnight Aetherium':`${NAMES[page]} · Midnight Aetherium`;
   if(anchor){requestAnimationFrame(()=>anchor.scrollIntoView({block:'start'}));return}
   window.scrollTo(0,0);
@@ -121,7 +125,23 @@ const md=t=>{let out='',inList=false,grp=false;for(const raw of t.split('\n')){c
 const SECTIONS=[['news','News',['daily-news']],['markets','Markets',['market-briefing','us-markets','ph-markets','crypto-weekend','fundamentals']],['hobbies','Hobbies',['hobby-warhammer','hobby-zoids','hobby-tarkov','hobby-firearms','firearms-news']]];
 const LABEL={'daily-news':'Daily news','market-briefing':'Markets briefing','us-markets':'US market close','ph-markets':'PSE (Philippines)','crypto-weekend':'Crypto weekend','fundamentals':'Weekly fundamentals','hobby-warhammer':'Warhammer','hobby-zoids':'Zoids','hobby-tarkov':'Escape from Tarkov','hobby-firearms':'Firearms','firearms-news':'Firearms news'};
 const fmtDate=d=>{try{return new Date(d+'T12:00:00+08:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}catch(e){return d}};
-const card=b=>`<article class="brief"><h3>${esc(LABEL[b.channel]||b.channel)} <time datetime="${esc(b.date)}">${esc(fmtDate(b.date))}</time></h3><div class="body">${md(b.text)}</div></article>`;
+const LINKS_RE=/\[([^\]]+)\]\(<?(https:\/\/[^)\s>]+)>?\)/g;
+const refsOf=b=>{if(Array.isArray(b.refs)&&b.refs.length)return {list:b.refs,full:true};
+  const seen=new Set(),list=[];const d=new Date(b.date+'T12:00:00+08:00');
+  const ret=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  for(const m of String(b.text).matchAll(LINKS_RE)){if(seen.has(m[2])||!SAFE_HOST.test(m[2]))continue;seen.add(m[2]);list.push(`${m[1]}. (n.d.). Retrieved ${ret}, from ${m[2]}`)}
+  return {list:list.sort((a,c)=>a.localeCompare(c)),full:false}};
+const card=b=>{const n=refsOf(b).list.length;return `<article class="brief"><h3>${esc(LABEL[b.channel]||b.channel)} <time datetime="${esc(b.date)}">${esc(fmtDate(b.date))}</time></h3><div class="body">${md(b.text)}</div>${n?`<a class="ref-btn" href="#/refs/${encodeURIComponent(b.channel+'/'+b.stamp)}">📚 References (${n})</a>`:''}</article>`};
+/* APA entry: *italic* titles, clickable URLs (public https only) */
+const apa=s=>String(s).split(/(https?:\/\/[^\s<>()]+)/).map((p,i)=>{if(i%2===0)return esc(p).replace(/\*([^*]+)\*/g,'<em>$1</em>');
+  const u=p.replace(/[.,;]+$/,''),tail=p.slice(u.length);return (SAFE_HOST.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(u)}</a>`:esc(u))+esc(tail)}).join('');
+window.renderRefs=id=>{const items=window.__briefs||[];const b=items.find(x=>x.channel+'/'+x.stamp===id);
+  const sub=$('refs-sub'),list=$('refs-list'),note=$('refs-note');
+  if(!b){sub.textContent=items.length?'This post is no longer on the site (posts are kept for a week).':'Loading…';list.innerHTML='';note.textContent='';return}
+  const r=refsOf(b);sub.textContent=`${LABEL[b.channel]||b.channel} · ${fmtLong(b.date)}`;
+  list.innerHTML=r.list.map(x=>`<li>${apa(x)}</li>`).join('')||'<li>No sources were linked in this post.</li>';
+  note.textContent=r.full?'APA 7th edition. Links open the original pages.':'This post came without a full reference list, so these are the links it cites (APA 7th edition, basic form).';
+  document.title=`References · ${LABEL[b.channel]||b.channel} · Midnight Aetherium`};
 const fmtLong=d=>{try{return new Date(d+'T12:00:00+08:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}catch(e){return d}};
 const manilaToday=()=>new Date(Date.now()+8*3600e3).toISOString().slice(0,10);
 function calHTML(month,has,sel){
@@ -148,6 +168,7 @@ function wirePlayers(root){root.querySelectorAll('.player').forEach(fig=>{const 
   tr.track.mode='hidden';tr.addEventListener('load',()=>{tr.track.mode='hidden'});tr.track.addEventListener('cuechange',show);
   fig.querySelector('.cc-btn').addEventListener('click',e=>{const on=cap.dataset.on!=='true';cap.dataset.on=on;e.currentTarget.setAttribute('aria-pressed',on)})})}
 function renderBriefs(items,audio){
+  window.__briefs=items||[];if(location.hash.startsWith('#/refs/'))window.renderRefs(decodeURIComponent(location.hash.slice(7)));
   audio=(audio||[]).filter(a=>SAFE_AUDIO.test(a.url||''));
   items=(items||[]).slice().sort((a,b)=>(b.stamp||'').localeCompare(a.stamp||''));
   const tabs=$('brieftabs'),box=$('briefs'),cal=$('briefcal');
