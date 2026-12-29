@@ -123,7 +123,9 @@ const md=t=>{let out='',inList=false,grp=false;for(const raw of t.split('\n')){c
   else out+=`<p>${inline(l)}</p>`}
   return out+(inList?'</ul>':'')+(grp?'</div>':'')};
 const SECTIONS=[['news','News',['daily-news']],['markets','Markets',['market-briefing','us-markets','ph-markets','crypto-weekend','fundamentals']],['hobbies','Hobbies',['hobby-warhammer','hobby-zoids','hobby-tarkov','hobby-firearms','firearms-news']]];
-const LABEL={'daily-news':'Daily news','market-briefing':'Markets briefing','us-markets':'US market close','ph-markets':'PSE (Philippines)','crypto-weekend':'Crypto weekend','fundamentals':'Weekly fundamentals','hobby-warhammer':'Warhammer','hobby-zoids':'Zoids','hobby-tarkov':'Escape from Tarkov','hobby-firearms':'Firearms','firearms-news':'Firearms news'};
+const LABEL={'daily-news':'Daily news','market-briefing':'Markets briefing','us-markets':'US trend check','ph-markets':'PSE (Philippines)','crypto-weekend':'Crypto weekend','fundamentals':'Weekly fundamentals','hobby-warhammer':'Warhammer','hobby-zoids':'Zoids','hobby-tarkov':'Escape from Tarkov','hobby-firearms':'Firearms','firearms-news':'Firearms news'};
+/* One-line tag under each title, so posts on the same day read as different jobs */
+const TAG={'market-briefing':'Part 1 · What moved and why','us-markets':'Part 2 · Is the trend healthy','ph-markets':'Philippine stocks','crypto-weekend':'Bitcoin and Ether over the weekend','fundamentals':'Company report cards','daily-news':'The morning digest'};
 const fmtDate=d=>{try{return new Date(d+'T12:00:00+08:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}catch(e){return d}};
 const LINKS_RE=/\[([^\]]+)\]\(<?(https:\/\/[^)\s>]+)>?\)/g;
 const refsOf=b=>{if(Array.isArray(b.refs)&&b.refs.length)return {list:b.refs,full:true};
@@ -131,7 +133,7 @@ const refsOf=b=>{if(Array.isArray(b.refs)&&b.refs.length)return {list:b.refs,ful
   const ret=d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
   for(const m of String(b.text).matchAll(LINKS_RE)){if(seen.has(m[2])||!SAFE_HOST.test(m[2]))continue;seen.add(m[2]);list.push(`${m[1]}. (n.d.). Retrieved ${ret}, from ${m[2]}`)}
   return {list:list.sort((a,c)=>a.localeCompare(c)),full:false}};
-const card=b=>{const n=refsOf(b).list.length;return `<article class="brief"><h3>${esc(LABEL[b.channel]||b.channel)} <time datetime="${esc(b.date)}">${esc(fmtDate(b.date))}</time></h3><div class="body">${md(b.text)}</div>${n?`<a class="ref-btn" href="#/refs/${encodeURIComponent(b.channel+'/'+b.stamp)}">📚 References (${n})</a>`:''}</article>`};
+const card=b=>{const n=refsOf(b).list.length;return `<article class="brief"><h3>${esc(LABEL[b.channel]||b.channel)} <time datetime="${esc(b.date)}">${esc(fmtDate(b.date))}</time></h3>${TAG[b.channel]?`<p class="brief-tag">${esc(TAG[b.channel])}</p>`:''}<div class="body">${md(b.text)}</div>${n?`<a class="ref-btn" href="#/refs/${encodeURIComponent(b.channel+'/'+b.stamp)}">📚 References (${n})</a>`:''}</article>`};
 /* APA entry: *italic* titles, clickable URLs (public https only) */
 const apa=s=>String(s).split(/(https?:\/\/[^\s<>()]+)/).map((p,i)=>{if(i%2===0)return esc(p).replace(/\*([^*]+)\*/g,'<em>$1</em>');
   const u=p.replace(/[.,;]+$/,''),tail=p.slice(u.length);return (SAFE_HOST.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(u)}</a>`:esc(u))+esc(tail)}).join('');
@@ -177,7 +179,8 @@ function renderBriefs(items,audio){
     const days=[...new Set([...mine.map(b=>b.date),...sounds.map(a=>a.date)])].sort().reverse();
     if(!BS.picked||!days.includes(BS.day)){BS.day=days[0]||null;BS.month=null}
     if(!BS.month)BS.month=(BS.day||manilaToday()).slice(0,7);
-    const shown=mine.filter(b=>b.date===BS.day);
+    const order=sec[2];
+    const shown=mine.filter(b=>b.date===BS.day).sort((a,c)=>(order.indexOf(a.channel)-order.indexOf(c.channel))||(c.stamp||'').localeCompare(a.stamp||''));
     const here=sounds.filter(a=>a.date===BS.day);
     $('briefaudio').innerHTML=here.length?`<p class="brief-day">Listen</p><div class="players">${here.map(player).join('')}</div>`:'';wirePlayers($('briefaudio'));
     box.innerHTML=shown.length?`<p class="brief-day">${esc(fmtLong(BS.day))}${BS.day===days[0]?' · latest':''}</p>`+shown.map(card).join(''):'<div class="brief"><p class="note">Nothing here yet. New editions appear as they are published.</p></div>';
