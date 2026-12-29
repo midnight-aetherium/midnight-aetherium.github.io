@@ -169,10 +169,32 @@ function wirePlayers(root){root.querySelectorAll('.player').forEach(fig=>{const 
   const show=()=>{const t=tr.track;t.mode='hidden';const c=t.activeCues&&t.activeCues[0];if(!c)return;const m=/^<v ([^>]*)>([\s\S]*)$/.exec(c.text);sec.textContent=m?m[1]:'';txt.textContent=(m?m[2]:c.text).replace(/<[^>]+>/g,'')};
   tr.track.mode='hidden';tr.addEventListener('load',()=>{tr.track.mode='hidden'});tr.track.addEventListener('cuechange',show);
   fig.querySelector('.cc-btn').addEventListener('click',e=>{const on=cap.dataset.on!=='true';cap.dataset.on=on;e.currentTarget.setAttribute('aria-pressed',on)})})}
+/* Upcoming events: two cards beside the calendar, filled from the newest market and news posts that carry an
+   events list (a website-only sidecar the briefing runs write). Past dates drop off; the list scrolls inside. */
+const EV_CARDS=[['ev-market','market-briefing','📈 Market calendar','From the markets briefing: results, data and central banks'],
+  ['ev-news','daily-news','🗓️ Coming up','From the news briefing: elections, launches, releases and big games']];
+const evDay=iso=>{const d=new Date(iso+'T12:00:00+08:00');return {wd:d.toLocaleDateString('en-GB',{weekday:'short',timeZone:'Asia/Manila'}),dm:d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Asia/Manila'})}};
+const calLine=b=>{const m=/\*\*On the calendar:\*\*\s*(.+)/.exec(String(b.text||''));return m?m[1].split(/\s*[·;]\s*/).map(x=>x.replace(/\.$/,'').trim()).filter(x=>x.length>2):[]};
+function renderEvents(items){const today=manilaToday();
+  for(const [id,ch,title,sub] of EV_CARDS){const el=$(id);if(!el)continue;
+    const posts=items.filter(b=>b.channel===ch).sort((a,c)=>(c.stamp||'').localeCompare(a.stamp||''));
+    const src=posts.find(b=>Array.isArray(b.events)&&b.events.length);
+    let list=(src?src.events:[]).filter(e=>e&&/^\d{4}-\d{2}-\d{2}$/.test(e.date||'')&&e.date>=today&&e.title)
+      .sort((a,c)=>(a.date+(a.time||'99')).localeCompare(c.date+(c.time||'99'))).slice(0,25);
+    let body,foot='';
+    if(list.length){body=`<ul class="ev-list" tabindex="0" aria-label="${esc(title.replace(/^\S+\s/,''))}">`+list.map(e=>{const d=evDay(e.date),u=e.url&&SAFE_HOST.test(e.url)?e.url:'';
+        const what=u?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(e.title)}</a>`:esc(e.title);
+        const meta=[e.time&&/^\d{2}:\d{2}$/.test(e.time)?e.time+' Manila':'',e.tag||''].filter(Boolean).join(' · ');
+        return `<li class="${e.date===today?'today':''}"><span class="ev-date"><b>${esc(d.dm)}</b><small>${e.date===today?'Today':esc(d.wd)}</small></span><span class="ev-what">${what}${meta?`<span class="ev-meta">${esc(meta)}</span>`:''}</span></li>`}).join('')+'</ul>';
+      foot=`Listed ${esc(fmtDate(src.date))} · times in Manila`}
+    else{const fb=ch==='market-briefing'&&posts[0]?calLine(posts[0]):[];
+      if(fb.length){body=`<ul class="ev-list" tabindex="0">`+fb.map(x=>`<li><span class="ev-date"><b>Ahead</b></span><span class="ev-what">${inline(x)}</span></li>`).join('')+'</ul>';foot=`From the ${esc(fmtDate(posts[0].date))} briefing's calendar line`}
+      else body=`<p class="ev-empty">${posts.length?'No dated events listed yet. They appear with the next briefing.':'Nothing here yet.'}</p>`}
+    el.innerHTML=`<div class="ev-head"><h3 id="${id}-h">${esc(title)}</h3>${list.length?`<span class="chip">${list.length}</span>`:''}</div><p class="ev-sub">${esc(sub)}</p>${body}${foot?`<p class="ev-foot">${foot}</p>`:''}`}}
 function renderBriefs(items,audio){
   window.__briefs=items||[];if(location.hash.startsWith('#/refs/'))window.renderRefs(decodeURIComponent(location.hash.slice(7)));
   audio=(audio||[]).filter(a=>SAFE_AUDIO.test(a.url||''));
-  items=(items||[]).slice().sort((a,b)=>(b.stamp||'').localeCompare(a.stamp||''));
+  items=(items||[]).slice().sort((a,b)=>(b.stamp||'').localeCompare(a.stamp||''));renderEvents(items);
   const tabs=$('brieftabs'),box=$('briefs'),cal=$('briefcal');
   const draw=()=>{const sec=SECTIONS.find(x=>x[0]===BS.cur),mine=items.filter(b=>sec[2].includes(b.channel));
     const sounds=audio.filter(a=>AUDIO_SHOWS[BS.cur].includes(a.show));
