@@ -1,6 +1,15 @@
 {
- "updated": "2026-12-30T05:29:55+08:00",
+ "updated": "2026-12-30T05:35:11+08:00",
  "items": [
+  {
+   "channel": "us-markets",
+   "date": "2026-12-30",
+   "stamp": "2026-12-30_0528",
+   "text": "## 🇺🇸 US trend check — Tue Dec 29 session\n**Bottom line:** Fragile. The broad market is still in an uptrend, but the cushion keeps shrinking, and tech's own long-term trend just slipped.\n**Market health:** S&P 500 about 0.8% above its 200-day average (down from about 1.2%): still an uptrend, but very close to the line · fear gauge calm\n**Tech & chips:** the Nasdaq-100 is barely above its 50-day average and has dipped just under its 200-day average, so its trend now reads as down. Chip stocks (SMH) slid further below their 50-day average, about 6% under it.\n**Crypto trend:** Bitcoin and Ether both still in downtrends, drifting lower and lagging tech.\n**Strongest / weakest vs the Nasdaq (2 weeks):** strongest SMCI, Arista, Dell, Palantir, Arm · weakest Salesforce, Micron, Applied Materials, Lam Research\n**What changed:** the Nasdaq-100 flipped from mixed to downtrend; Micron and Arm led a soft day for chips; no names moved between groups otherwise.\n**Earnings ahead:** none expected over the holidays, but the earnings calendar couldn't be checked today\n**Watch out for:** one or two more weak days could push the S&P 500 under its 200-day average · thin year-end trading can exaggerate moves\n-# Data: [Yahoo Finance](<https://finance.yahoo.com/quote/%5EGSPC>)\n-# Educational market commentary, not financial advice.",
+   "refs": [
+    "Yahoo Finance. (2026). *Daily prices for the S&P 500, Nasdaq-100, chip ETFs and tech stocks* [Data set]. Retrieved December 29, 2026, from https://finance.yahoo.com/"
+   ]
+  },
   {
    "channel": "market-briefing",
    "date": "2026-12-30",
