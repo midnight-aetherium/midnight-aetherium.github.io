@@ -1,6 +1,39 @@
 {
- "updated": "2026-12-31T05:25:19+08:00",
+ "updated": "2026-12-31T05:32:45+08:00",
  "items": [
+  {
+   "channel": "market-briefing",
+   "date": "2026-12-31",
+   "stamp": "2026-12-31_0525",
+   "text": "## 📊 Markets briefing — Thu Dec 31 · after Wednesday's US close\n**Bottom line:** Risk-off into year-end: Fed minutes showed almost all officials expect more rate hikes, the dollar held near a two-year high, and stocks, oil and metals fell ([Yahoo Finance](<https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html>)).\n**Stocks:** S&P 500 7,331 (-0.84%) · Nasdaq 24,730 (-0.83%) · Dow 49,961 (-0.98%, back under 50k) · VIX 16.9 (+8.6%, still fairly calm) ([Yahoo Finance](<https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html>))\n- Nearly 90% of S&P stocks were down at midday; the index is about 5% below its October record ([TheStreet](<https://pro.thestreet.com/stock-market-today/2026-12-30>))\n**Big tech:** Nvidia -2.5% · Meta -2.3% · Alphabet -1.2% · Tesla +0.8% · Microsoft flat\n**Crypto:** BTC $48,407 (+0.8%) · ETH $1,558 (+1.4%) · ETH/BTC ticked up\n**Commodities:** Brent $85.28 (-2.2%) · WTI ~$76.8 (-2.7%) after a surprise US crude stock build · Gold $3,532 (-0.9%) · Silver $40.57 (-2.2%) · Copper ~$5.49 (+1%) ([TheStreet](<https://pro.thestreet.com/stock-market-today/2026-12-30>))\n**FX & rates:** USD/PHP 64.30 (Mon record low; PH markets closed for the holidays) ([GMA News](<https://www.gmanetwork.com/news/money/economy/1013925/peso-drops-to-p64-30-1-hits-36th-record-low-in-2026/story/>)) · EUR/USD 1.060 · USD/JPY 162.37 · US 10-yr 5.06% · Dollar index ~107\n**On the calendar:** Thursday is the last US trading day of 2026 (opens 10:30 pm Manila); US markets closed Fri for New Year's Day ([Yahoo Finance](<https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html>)). US retail sales due Jan 15 ([TheStreet](<https://pro.thestreet.com/stock-market-today/2026-12-30>))\n-# Data: [Yahoo Finance](<https://finance.yahoo.com/quote/%5EGSPC>) · [FMP](<https://site.financialmodelingprep.com/>) · news via [TheStreet](<https://pro.thestreet.com/stock-market-today/2026-12-30>)\n-# Educational market commentary, not financial advice.",
+   "refs": [
+    "Financial Modeling Prep. (2026). *Stock, crypto, commodity, forex and Treasury data* [Data set]. Retrieved December 31, 2026, from https://site.financialmodelingprep.com/",
+    "GMA News. (2026, December 28). *Peso drops to P64.30:$1, hits 36th record low in 2026*. https://www.gmanetwork.com/news/money/economy/1013925/peso-drops-to-p64-30-1-hits-36th-record-low-in-2026/story/",
+    "TheStreet. (2026, December 30). *Stock market today: December 30, 2026*. https://pro.thestreet.com/stock-market-today/2026-12-30",
+    "Yahoo Finance. (2026, December 30). *Stock market today: Dow, S&P 500, Nasdaq fall as Fed minutes bolster chances of multiple 2027 rate hikes*. https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+   ],
+   "events": [
+    {
+     "date": "2026-12-31",
+     "time": "22:30",
+     "title": "Last US trading session of 2026",
+     "tag": "Markets",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+    },
+    {
+     "date": "2027-01-01",
+     "title": "US stock markets closed for New Year's Day",
+     "tag": "Holiday",
+     "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+    },
+    {
+     "date": "2027-01-15",
+     "title": "US retail sales (December)",
+     "tag": "Economy",
+     "url": "https://pro.thestreet.com/stock-market-today/2026-12-30"
+    }
+   ]
+  },
   {
    "channel": "daily-news",
    "date": "2026-12-31",
@@ -422,6 +455,14 @@
    "seconds": 409,
    "url": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-31.mp3",
    "vtt": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-31.vtt"
+  },
+  {
+   "show": "market",
+   "date": "2026-12-31",
+   "title": "Market Desk",
+   "seconds": 260,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-31.mp3",
+   "vtt": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-31.vtt"
   },
   {
    "show": "news",
