@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id);
 
 /* ---------- Downloads (game servers page) ---------- */
 const downloads=[
-  {t:'Server info and mod list',d:'Everything about the server and all 424 mods',s:'PDF · 8 MB',f:'downloads/PZ-Server-Info-and-Mods.pdf'},
+  {t:'Server info and mod list',d:'Everything about the server and all 438 mods',s:'PDF · 8 MB',f:'downloads/PZ-Server-Info-and-Mods.pdf'},
   {t:'Tailscale setup guide',d:'Install Tailscale and accept your invite',s:'PDF · 40 KB',f:'downloads/Tailscale-Setup-Guide-Players.pdf'},
   {t:'Setup pack (Windows)',d:'Run 1 (setup) and 5 (game memory) after your first join',s:'ZIP · 22 KB',f:'downloads/PZ-Server-Join-Setup.zip'}];
 $('dl').innerHTML=downloads.map(x=>`<a href="${x.f}"${x.f.endsWith('.zip')?' download':' target="_blank" rel="noopener"'}><span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span><span class="chip">${esc(x.s)}</span></a>`).join('');
@@ -28,7 +28,7 @@ const sky=(a,b)=>`<defs><linearGradient id="g${a.slice(1)}${b.slice(1)}" x1="0" 
 const starsSv=n=>{let o='',k=n*13;for(let i=0;i<n;i++){k=(k*9301+49297)%233280;const x=k%200;k=(k*9301+49297)%233280;const y=k%150;o+=`<circle cx="${x}" cy="${y}" r="${(i%3)*.4+.5}" fill="#eef1f8" opacity=".7"/>`}return o};
 const G='#e2b64c',GS='#f1d58a',N='#0a1128';
 const games=[
- {n:'Project Zomboid',t:'Our server: online · 424 mods',a:sky('#1a2350','#0b1128')+starsSv(25)+`<circle cx="150" cy="58" r="24" fill="${GS}"/><circle cx="160" cy="52" r="22" fill="#1a2350"/><path d="M0 214 L200 214 L200 260 L0 260Z" fill="#070c1f"/><path d="M52 214 V150 L100 112 L148 150 V214Z" fill="#111a3b" stroke="${G}" stroke-width="2.5"/><rect x="66" y="160" width="22" height="20" fill="${GS}" opacity=".85"/><path d="M62 166 L92 174 M62 174 L92 166" stroke="#3a2a10" stroke-width="3"/><rect x="110" y="170" width="20" height="44" fill="#070c1f" stroke="${G}" stroke-width="2"/><g fill="#070c1f"><path d="M22 214 l4-26 6-2 4 8 -2 20Z"/><path d="M168 214 l3-24 6-3 5 9 -3 18Z"/><path d="M184 214 l3-18 5-1 3 7 -2 12Z"/></g><path d="M0 230 Q100 222 200 232" stroke="${G}" stroke-width="1" fill="none" opacity=".5"/>`},
+ {n:'Project Zomboid',t:'Our server: online · 438 mods',a:sky('#1a2350','#0b1128')+starsSv(25)+`<circle cx="150" cy="58" r="24" fill="${GS}"/><circle cx="160" cy="52" r="22" fill="#1a2350"/><path d="M0 214 L200 214 L200 260 L0 260Z" fill="#070c1f"/><path d="M52 214 V150 L100 112 L148 150 V214Z" fill="#111a3b" stroke="${G}" stroke-width="2.5"/><rect x="66" y="160" width="22" height="20" fill="${GS}" opacity=".85"/><path d="M62 166 L92 174 M62 174 L92 166" stroke="#3a2a10" stroke-width="3"/><rect x="110" y="170" width="20" height="44" fill="#070c1f" stroke="${G}" stroke-width="2"/><g fill="#070c1f"><path d="M22 214 l4-26 6-2 4 8 -2 20Z"/><path d="M168 214 l3-24 6-3 5 9 -3 18Z"/><path d="M184 214 l3-18 5-1 3 7 -2 12Z"/></g><path d="M0 230 Q100 222 200 232" stroke="${G}" stroke-width="1" fill="none" opacity=".5"/>`},
  {n:'Palworld',t:'Our server: offline for now',a:sky('#24438f','#7aa0d8')+`<circle cx="44" cy="54" r="20" fill="${GS}"/><path d="M0 180 Q60 140 120 170 T200 160 V260 H0Z" fill="#1d3a6e"/><path d="M0 210 Q70 180 140 205 T200 200 V260 H0Z" fill="#132a55"/><ellipse cx="128" cy="92" rx="38" ry="12" fill="#132a55"/><path d="M96 92 Q128 130 160 92Z" fill="#0d1d40"/><path d="M118 80 l6-14 6 14Z" fill="${G}"/><g><ellipse cx="70" cy="196" rx="16" ry="13" fill="${GS}"/><circle cx="64" cy="192" r="2" fill="${N}"/><circle cx="76" cy="192" r="2" fill="${N}"/><path d="M58 184 l-4-10 8 6Z M82 184 l4-10 -8 6Z" fill="${GS}"/></g><path d="M150 214 l14-28 14 28Z" fill="${G}"/><path d="M164 186 v28" stroke="${N}" stroke-width="2"/>`},
  {n:'ARK: Survival',t:'Server chat channel on Discord',a:sky('#e2b64c','#6b3b2a')+`<circle cx="100" cy="150" r="46" fill="#f6dc8f" opacity=".9"/><path d="M0 196 H200 V260 H0Z" fill="#1a1326"/><path d="M40 196 C44 170 60 162 82 164 C96 150 104 110 112 86 C116 74 128 72 132 80 C128 84 122 86 120 96 C116 124 112 150 118 168 C138 172 150 182 156 196 Z" fill="#1a1326"/><path d="M60 196 v-12 M74 196 v-10 M132 196 v-10 M144 196 v-12" stroke="#1a1326" stroke-width="7"/><g fill="#1a1326"><path d="M8 196 l10-46 10 46Z"/><path d="M170 196 l12-56 12 56Z"/></g>`},
  {n:'Apex Legends',t:'Channel on Discord',a:sky('#0f1a40','#3c2a6b')+starsSv(18)+`<path d="M0 260 V200 L40 170 L70 190 L110 150 L150 185 L200 160 V260Z" fill="#0a1128"/><ellipse cx="100" cy="120" rx="80" ry="22" fill="none" stroke="${G}" stroke-width="2" opacity=".6"/><g stroke="${GS}" stroke-width="2" stroke-linecap="round"><path d="M40 24 L74 100"/><path d="M96 10 L104 92"/><path d="M160 20 L132 96"/></g><g fill="${G}"><path d="M68 98 l6 8 6-8Z"/><path d="M98 90 l6 8 6-8Z"/><path d="M126 94 l6 8 6-8Z"/></g>`},
@@ -86,9 +86,9 @@ function showServerStatus(){const badges=[...document.querySelectorAll('[data-pz
     const s=j&&Array.isArray(j.servers)&&j.servers.find(x=>x.game==='Project Zomboid');
     const age=j&&j.checked?(Date.now()-Date.parse(j.checked))/60e3:1e9;
     let text='Status unknown',cls='badge--warn',title='The live status is not available right now.';
-    if(s&&age<80){const n=Math.max(0,s.players|0);
-      if(s.state==='up'){text=n?`Online · ${n} playing`:'Online';cls='badge--online';title=n?`${n} friend${n===1?'':'s'} playing right now`:'Online, nobody playing right now'}
-      else if(s.state==='busy'){text='Restarting';cls='badge--warn';title='Restarting or loading: usually 5 to 15 minutes'}
+    if(s&&age<80){
+      if(s.state==='up'){text='Online';cls='badge--online';title='The server is up'}
+      else if(s.state==='busy'){text='Restarting';cls='badge--warn';title='Restarting or loading: usually 10 to 20 minutes'}
       else if(s.state==='off'){text='Offline';cls='badge--offline';title='The server is off for now'}}
     badges.forEach(b=>{b.textContent=text;b.className='badge '+cls;b.title=title})}).catch(()=>badges.forEach(b=>{b.textContent='Status unknown';b.className='badge badge--warn'}))}
 showServerStatus();setInterval(showServerStatus,120e3);
