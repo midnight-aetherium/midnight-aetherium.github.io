@@ -263,24 +263,19 @@ fetch('briefings/feed.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then
 fetch('briefings/archive/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.months)){ARCH.idx=j;const want=location.hash.startsWith('#/refs/')?decodeURIComponent(location.hash.slice(7)).split('/')[1]||'':'';if(want)loadMonth(want.slice(0,7)).then(n=>{if(n&&window.__rebrief){window.__rebrief();window.renderRefs(decodeURIComponent(location.hash.slice(7)))}})}}).catch(()=>{});
 
 
-/* ---------- Hero orbit: the gold ring turns and sways; two gold studs ride it on their own ---------- */
+/* ---------- Hero orbit: the gold ring turns and sways; a diagonal break travels round it ---------- */
 (()=>{const back=document.querySelector('[data-orbit]'),front=document.querySelector('[data-orbit-front]');if(!back||!front)return;
   const cx=+back.dataset.cx,cy=+back.dataset.cy,rx=+back.dataset.rx,ry=+back.dataset.ry,tilt=+back.dataset.tilt;
-  const NS='http://www.w3.org/2000/svg',scales=[...document.querySelectorAll('[data-ring-scale]')],shines=[...document.querySelectorAll('.ring-shine')];
-  const bS=back.querySelector('[data-studs-back]'),fS=front.querySelector('[data-studs-front]');
-  const studs=[0,1].map(()=>{const g=document.createElementNS(NS,'g'),c=document.createElementNS(NS,'circle'),h=document.createElementNS(NS,'circle');
-    c.setAttribute('fill','url(#studGold)');c.setAttribute('stroke','#6e4b12');c.setAttribute('stroke-width','.7');h.setAttribute('fill','#fffbe8');h.setAttribute('opacity','.85');g.append(c,h);return {g,c,h}});
+  const scales=[...document.querySelectorAll('[data-ring-scale]')],shines=[...document.querySelectorAll('.ring-shine')],gap=document.querySelector('[data-ring-gap]');
   const still=matchMedia('(prefers-reduced-motion: reduce)');
-  function frame(t){const s=t/1000;
-    const sway=still.matches?0:4*Math.sin(s*.21),k=still.matches?1:1+.14*Math.sin(s*.16+.8);
+  function frame(t){const s=t/1000,m=still.matches;
+    const sway=m?0:4*Math.sin(s*.21),k=m?1:1+.14*Math.sin(s*.16+.8);
     const rot=`rotate(${(tilt+sway).toFixed(3)} ${cx} ${cy})`;back.setAttribute('transform',rot);front.setAttribute('transform',rot);
-    const sc=`translate(0 ${cy}) scale(1 ${k.toFixed(4)}) translate(0 ${-cy})`;scales.forEach(e=>e.setAttribute('transform',sc));
-    shines.forEach(e=>e.setAttribute('stroke-dashoffset',still.matches?'0':(-(s*38)%990).toFixed(1)));
-    const th=still.matches?.65:s*.33;
-    studs.forEach((d,i)=>{const a=th+i*Math.PI,sn=Math.sin(a),x=cx+rx*Math.cos(a),y=cy+(ry+1.2)*k*sn,r=7.4*(1+.2*sn);
-      d.c.setAttribute('cx',x.toFixed(2));d.c.setAttribute('cy',y.toFixed(2));d.c.setAttribute('r',r.toFixed(2));
-      d.h.setAttribute('cx',(x-r*.35).toFixed(2));d.h.setAttribute('cy',(y-r*.38).toFixed(2));d.h.setAttribute('r',(r*.28).toFixed(2));
-      const want=sn>=0?fS:bS;if(d.g.parentNode!==want)want.appendChild(d.g)})}
+    scales.forEach(e=>e.setAttribute('transform',`translate(0 ${cy}) scale(1 ${k.toFixed(4)}) translate(0 ${-cy})`));
+    shines.forEach(e=>e.setAttribute('stroke-dashoffset',m?'0':(-(s*38)%990).toFixed(1)));
+    if(gap){const a=m?.42:.42+s*.3,x=cx+rx*Math.cos(a),y=cy+(ry+1.2)*Math.sin(a);
+      const tan=Math.atan2((ry+1.2)*Math.cos(a),-rx*Math.sin(a))*180/Math.PI;   /* direction of the ring here */
+      gap.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(tan+90+38).toFixed(1)})`)}}
   let raf=0;const loop=t=>{if(document.body.dataset.route==='home'||!document.body.dataset.route)frame(t);raf=still.matches?0:requestAnimationFrame(loop)};
   frame(0);if(!still.matches)raf=requestAnimationFrame(loop);
   still.addEventListener('change',()=>{cancelAnimationFrame(raf);frame(0);if(!still.matches)raf=requestAnimationFrame(loop)});
