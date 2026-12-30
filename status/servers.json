@@ -1,0 +1,11 @@
+{
+ "checked": "2026-12-31T05:00:14+08:00",
+ "servers": [
+  {
+   "game": "Project Zomboid",
+   "state": "up",
+   "players": 0,
+   "next_restart": 1798675200
+  }
+ ]
+}
