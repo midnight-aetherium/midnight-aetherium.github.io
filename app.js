@@ -80,6 +80,19 @@ function tickRestart(){
 }
 tickRestart();setInterval(tickRestart,30e3);
 
+/* ---------- Live game server status (status/servers.json, published by the homelab; no names or addresses) ---------- */
+function showServerStatus(){const badges=[...document.querySelectorAll('[data-pz-badge]')];if(!badges.length)return;
+  fetch('status/servers.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{
+    const s=j&&Array.isArray(j.servers)&&j.servers.find(x=>x.game==='Project Zomboid');
+    const age=j&&j.checked?(Date.now()-Date.parse(j.checked))/60e3:1e9;
+    let text='Status unknown',cls='badge--warn',title='The live status is not available right now.';
+    if(s&&age<80){const n=Math.max(0,s.players|0);
+      if(s.state==='up'){text=n?`Online · ${n} playing`:'Online';cls='badge--online';title=n?`${n} friend${n===1?'':'s'} playing right now`:'Online, nobody playing right now'}
+      else if(s.state==='busy'){text='Restarting';cls='badge--warn';title='Restarting or loading: usually 5 to 15 minutes'}
+      else if(s.state==='off'){text='Offline';cls='badge--offline';title='The server is off for now'}}
+    badges.forEach(b=>{b.textContent=text;b.className='badge '+cls;b.title=title})}).catch(()=>badges.forEach(b=>{b.textContent='Status unknown';b.className='badge badge--warn'}))}
+showServerStatus();setInterval(showServerStatus,120e3);
+
 /* ---------- Router: #/servers pages; #join-pz style anchors open their page and scroll ---------- */
 const PAGES=['home','briefings','discord','downloads','servers','hobbies','homelab','media'];
 const NAMES={refs:'References',home:'Home',servers:'Game servers',media:'Media',homelab:'Homelab',hobbies:'Hobbies',briefings:'Briefings',downloads:'Downloads',discord:'Discord'};
@@ -98,7 +111,7 @@ function route(){
   if(anchor){requestAnimationFrame(()=>anchor.scrollIntoView({block:'start'}));return}
   window.scrollTo(0,0);
   if(page==='hobbies')requestAnimationFrame(()=>{flow.scrollLeft=0;layout()});
-  const head=document.querySelector(`section[data-page="${page}"] h2`);
+  const head=document.querySelector(`[data-page="${page}"] h1, [data-page="${page}"] h2`);
   if(head&&page!=='home'){head.setAttribute('tabindex','-1');head.focus({preventScroll:true})}
 }
 PAGES.slice(1).forEach((k,i,arr)=>{const sec=document.querySelector(`section[data-page="${k}"]`);if(!sec)return;
@@ -139,7 +152,7 @@ const apa=s=>String(s).split(/(https?:\/\/[^\s<>()]+)/).map((p,i)=>{if(i%2===0)r
   const u=p.replace(/[.,;]+$/,''),tail=p.slice(u.length);return (SAFE_HOST.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(u)}</a>`:esc(u))+esc(tail)}).join('');
 window.renderRefs=id=>{const items=window.__briefs||[];const b=items.find(x=>x.channel+'/'+x.stamp===id);
   const sub=$('refs-sub'),list=$('refs-list'),note=$('refs-note');
-  if(!b){sub.textContent=items.length?'This post is no longer on the site (posts are kept for a week).':'Loading…';list.innerHTML='';note.textContent='';return}
+  if(!b){const mo=(id.split('/')[1]||'').slice(0,7);sub.textContent=!items.length?'Loading…':(typeof ARCH!=='undefined'&&ARCH.idx&&(ARCH.months[mo]||!ARCH.idx.months.includes(mo)))?'This post isn\'t on the site.':'Looking for this post in the archive…';list.innerHTML='';note.textContent='';return}
   const r=refsOf(b);sub.textContent=`${LABEL[b.channel]||b.channel} · ${fmtLong(b.date)}`;
   list.innerHTML=r.list.map(x=>`<li>${apa(x)}</li>`).join('')||'<li>No sources were linked in this post.</li>';
   note.textContent=r.full?'APA 7th edition. Links open the original pages.':'This post came without a full reference list, so these are the links it cites (APA 7th edition, basic form).';
@@ -155,9 +168,9 @@ function calHTML(month,has,sel){
   const title=first.toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
   return `<div class="cal-head"><button type="button" class="cal-nav" data-month="-1" aria-label="Previous month">&#8249;</button><b>${title}</b><button type="button" class="cal-nav" data-month="1" aria-label="Next month">&#8250;</button></div>
   <div class="cal-grid"><i>Mo</i><i>Tu</i><i>We</i><i>Th</i><i>Fr</i><i>Sa</i><i>Su</i>${cells}</div>
-  <p class="cal-key"><span class="dot"></span>Gold days have posts or recordings: the past week, plus four weekly recaps.</p>`}
+  <p class="cal-key"><span class="dot"></span>Gold days have posts. Use the arrows for older months; recordings stay for a week.</p>`}
 const shiftMonth=(mo,n)=>{let [y,m]=mo.split('-').map(Number);m+=n;if(m<1){m=12;y--}if(m>12){m=1;y++}return `${y}-${String(m).padStart(2,'0')}`};
-const BS={cur:'news',day:null,month:null,picked:false};
+const BS={cur:'news',day:null,month:null,picked:false,q:''};
 const AUDIO_SHOWS={news:['news','weekly'],markets:['market'],hobbies:[]};
 const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 const SAFE_AUDIO=/^https:\/\/midnight-aetherium\.github\.io\/briefing-audio\/[\w.-]+\.mp3$/;
@@ -185,37 +198,69 @@ function renderEvents(items){const today=manilaToday();
     if(list.length){body=`<ul class="ev-list" tabindex="0" aria-label="${esc(title.replace(/^\S+\s/,''))}">`+list.map(e=>{const d=evDay(e.date),u=e.url&&SAFE_HOST.test(e.url)?e.url:'';
         const what=u?`<a href="${esc(u)}" target="_blank" rel="noopener nofollow">${esc(e.title)}</a>`:esc(e.title);
         const meta=[e.time&&/^\d{2}:\d{2}$/.test(e.time)?e.time+' Manila':'',e.tag||''].filter(Boolean).join(' · ');
-        return `<li class="${e.date===today?'today':''}"><span class="ev-date"><b>${esc(d.dm)}</b><small>${e.date===today?'Today':esc(d.wd)}</small></span><span class="ev-what">${what}${meta?`<span class="ev-meta">${esc(meta)}</span>`:''}</span></li>`}).join('')+'</ul>';
-      foot=`Listed ${esc(fmtDate(src.date))} · times in Manila`}
+        return `<li class="${e.date===today?'today':''}"><span class="ev-date"><b>${esc(d.dm)}</b><small>${e.date===today?'Today':esc(d.wd)}</small></span><span class="ev-what">${what}${meta?`<span class="ev-meta">${esc(meta)}</span>`:''}</span><button type="button" class="ev-add" data-ev="${esc(JSON.stringify({date:e.date,time:e.time||'',title:e.title,tag:e.tag||'',url:u}))}" aria-label="Add “${esc(e.title)}” to your calendar" title="Add to calendar">+</button></li>`}).join('')+'</ul>';
+      const feedUrl=`midnight-aetherium.github.io/briefings/${ch==='market-briefing'?'calendar-market':'calendar-news'}.ics`;
+      foot=`Listed ${esc(fmtDate(src.date))} · times in Manila<span class="ev-subs"><a href="webcal://${feedUrl}" title="Subscribe in your calendar app; it updates by itself">Subscribe</a> · <a href="https://${feedUrl}" download>.ics</a></span>`}
     else{const fb=ch==='market-briefing'&&posts[0]?calLine(posts[0]):[];
       if(fb.length){body=`<ul class="ev-list" tabindex="0">`+fb.map(x=>`<li><span class="ev-date"><b>Ahead</b></span><span class="ev-what">${inline(x)}</span></li>`).join('')+'</ul>';foot=`From the ${esc(fmtDate(posts[0].date))} briefing's calendar line`}
       else body=`<p class="ev-empty">${posts.length?'No dated events listed yet. They appear with the next briefing.':'Nothing here yet.'}</p>`}
-    el.innerHTML=`<div class="ev-head"><h3 id="${id}-h">${esc(title)}</h3>${list.length?`<span class="chip">${list.length}</span>`:''}</div><p class="ev-sub">${esc(sub)}</p>${body}${foot?`<p class="ev-foot">${foot}</p>`:''}`}}
+    el.innerHTML=`<div class="ev-head"><h2 id="${id}-h">${esc(title)}</h2>${list.length?`<span class="chip">${list.length}</span>`:''}</div><p class="ev-sub">${esc(sub)}</p>${body}${foot?`<p class="ev-foot">${foot}</p>`:''}`}}
+
+/* Add one event to the visitor's calendar: builds a small .ics file in the browser (phones offer to add it) */
+const icsEsc=v=>String(v).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');
+function eventICS(e){const d=e.date.replace(/-/g,''),uid=`${d}-${e.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40)}@midnight-aetherium.github.io`;
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';let when;
+  if(/^\d{2}:\d{2}$/.test(e.time)){const t=new Date(`${e.date}T${e.time}:00+08:00`),f=x=>x.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';when=[`DTSTART:${f(t)}`,`DTEND:${f(new Date(t.getTime()+30*60e3))}`]}
+  else{const n=new Date(`${e.date}T12:00:00Z`);n.setUTCDate(n.getUTCDate()+1);when=[`DTSTART;VALUE=DATE:${d}`,`DTEND;VALUE=DATE:${n.toISOString().slice(0,10).replace(/-/g,'')}`]}
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Midnight Aetherium//Briefings//EN','BEGIN:VEVENT',`UID:${uid}`,`DTSTAMP:${stamp}`,...when,`SUMMARY:${icsEsc(e.title)}`,
+    `DESCRIPTION:${icsEsc([e.tag,'From the Midnight Aetherium briefings'].filter(Boolean).join(' · '))}`,...(e.url?[`URL:${e.url}`]:[]),'END:VEVENT','END:VCALENDAR'].join('\r\n')+'\r\n'}
+document.addEventListener('click',ev=>{const b=ev.target.closest('.ev-add');if(!b)return;let e;try{e=JSON.parse(b.dataset.ev)}catch(x){return}
+  const url=URL.createObjectURL(new Blob([eventICS(e)],{type:'text/calendar'})),a=document.createElement('a');
+  a.href=url;a.download=(e.title.replace(/[^\w -]+/g,'').trim().slice(0,50)||'event')+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  b.textContent='✓';b.classList.add('done');setTimeout(()=>{b.textContent='+';b.classList.remove('done')},2500)});
+/* Archive: older posts live in briefings/archive/YYYY-MM.json. Months load when the calendar or a search needs them. */
+const ARCH={idx:null,months:{},feed:[]};
+const merged=()=>{const m=new Map();for(const mo of Object.values(ARCH.months))for(const b of mo)m.set(b.channel+'/'+b.stamp,b);for(const b of ARCH.feed)m.set(b.channel+'/'+b.stamp,b);
+  return [...m.values()].sort((a,b)=>(b.stamp||'').localeCompare(a.stamp||''))};
+const loadMonth=mo=>{if(ARCH.months[mo]||!ARCH.idx||!ARCH.idx.months.includes(mo))return Promise.resolve(false);
+  return fetch(`briefings/archive/${mo}.json`,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{ARCH.months[mo]=(j&&j.items)||[];return true}).catch(()=>false)};
 function renderBriefs(items,audio){
-  window.__briefs=items||[];if(location.hash.startsWith('#/refs/'))window.renderRefs(decodeURIComponent(location.hash.slice(7)));
+  ARCH.feed=items||[];items=merged();
+  window.__briefs=items;if(location.hash.startsWith('#/refs/'))window.renderRefs(decodeURIComponent(location.hash.slice(7)));
   audio=(audio||[]).filter(a=>SAFE_AUDIO.test(a.url||''));
   items=(items||[]).slice().sort((a,b)=>(b.stamp||'').localeCompare(a.stamp||''));renderEvents(items);
   const tabs=$('brieftabs'),box=$('briefs'),cal=$('briefcal');
-  const draw=()=>{const sec=SECTIONS.find(x=>x[0]===BS.cur),mine=items.filter(b=>sec[2].includes(b.channel));
+  const draw=()=>{items=merged();window.__briefs=items;if(BS.q)return drawSearch();const sec=SECTIONS.find(x=>x[0]===BS.cur),mine=items.filter(b=>sec[2].includes(b.channel));
     const sounds=audio.filter(a=>AUDIO_SHOWS[BS.cur].includes(a.show));
     const days=[...new Set([...mine.map(b=>b.date),...sounds.map(a=>a.date)])].sort().reverse();
-    if(!BS.picked||!days.includes(BS.day)){BS.day=days[0]||null;BS.month=null}
+    if(!BS.picked||!days.includes(BS.day)){BS.day=days.find(d=>d<=manilaToday())||days[0]||null}
     if(!BS.month)BS.month=(BS.day||manilaToday()).slice(0,7);
     const order=sec[2];
     const shown=mine.filter(b=>b.date===BS.day).sort((a,c)=>(order.indexOf(a.channel)-order.indexOf(c.channel))||(c.stamp||'').localeCompare(a.stamp||''));
     const here=sounds.filter(a=>a.date===BS.day);
     $('briefaudio').innerHTML=here.length?`<p class="brief-day">Listen</p><div class="players">${here.map(player).join('')}</div>`:'';wirePlayers($('briefaudio'));
-    box.innerHTML=shown.length?`<p class="brief-day">${esc(fmtLong(BS.day))}${BS.day===days[0]?' · latest':''}</p>`+shown.map(card).join(''):'<div class="brief"><p class="note">Nothing here yet. New editions appear as they are published.</p></div>';
+    box.innerHTML=shown.length?`<p class="brief-day">${esc(fmtLong(BS.day))}${BS.day===days[0]?' · latest':''}${BS.day<ARCH.feed.map(b=>b.date).sort()[0]?' · from the archive':''}</p>`+shown.map(card).join(''):'<div class="brief"><p class="note">Nothing here yet. New editions appear as they are published.</p></div>';
     cal.innerHTML=calHTML(BS.month,new Set(days),BS.day);
     tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===BS.cur))};
+  const drawSearch=()=>{const words=BS.q.toLowerCase().split(/\s+/).filter(Boolean);
+    const hits=items.filter(b=>{const t=String(b.text||'').toLowerCase();return words.every(w=>t.includes(w))}).slice(0,40);
+    const older=ARCH.idx?ARCH.idx.months.filter(mo=>!ARCH.months[mo]&&!ARCH.feed.some(b=>b.date.startsWith(mo))):[];
+    $('briefaudio').innerHTML='';
+    box.innerHTML=`<p class="brief-day" aria-live="polite">${hits.length?`${hits.length}${hits.length===40?'+':''} post${hits.length===1?'':'s'} mentioning “${esc(BS.q)}”`:`Nothing mentions “${esc(BS.q)}”`}${older.length?` · <button type="button" class="linkish" id="briefmore">also search ${older.length} older month${older.length===1?'':'s'}</button>`:''}</p>`+
+      hits.map(b=>`<p class="brief-hit-day">${esc(LABEL[b.channel]||b.channel)} · ${esc(fmtLong(b.date))}</p>`+card(b)).join('');
+    const more=$('briefmore');if(more)more.onclick=()=>{more.disabled=true;more.textContent='loading…';Promise.all(older.map(loadMonth)).then(()=>window.__rebrief())};
+    tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'))};
+  const q=$('briefq');let qt;q.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{BS.q=q.value.trim().length>1?q.value.trim():'';draw()},220)};
+  window.__rebrief=draw;
   tabs.innerHTML=SECTIONS.map(x=>`<button type="button" data-k="${x[0]}">${x[1]}</button>`).join('');
-  tabs.onclick=e=>{const k=e.target.closest('button');if(k){BS.cur=k.dataset.k;BS.picked=false;draw()}};
+  tabs.onclick=e=>{const k=e.target.closest('button');if(k){BS.cur=k.dataset.k;BS.picked=false;BS.month=null;BS.q='';$('briefq').value='';draw()}};
   cal.onclick=e=>{const d=e.target.closest('[data-day]');if(d){BS.day=d.dataset.day;BS.picked=true;draw();$('briefaudio').scrollIntoView({behavior:'smooth',block:'start'});return}
-    const m=e.target.closest('[data-month]');if(m){BS.month=shiftMonth(BS.month,+m.dataset.month);draw()}};
+    const m=e.target.closest('[data-month]');if(m){BS.month=shiftMonth(BS.month,+m.dataset.month);draw();loadMonth(BS.month).then(n=>{if(n)window.__rebrief()})}};
   draw();const up=items[0];$('briefupd').textContent=up?`Last updated ${fmtDate(up.date)}.`:''}
 let briefs=[];try{briefs=JSON.parse($('briefdata').textContent).map(b=>({channel:/news/i.test(b.title)?'daily-news':'market-briefing',date:'2026-12-27',stamp:'2026-12-27',text:b.text}))}catch(e){}
 renderBriefs(briefs);
 fetch('briefings/feed.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items)renderBriefs(j.items,j.audio)}).catch(()=>{});
+fetch('briefings/archive/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.months)){ARCH.idx=j;const want=location.hash.startsWith('#/refs/')?decodeURIComponent(location.hash.slice(7)).split('/')[1]||'':'';if(want)loadMonth(want.slice(0,7)).then(n=>{if(n&&window.__rebrief){window.__rebrief();window.renderRefs(decodeURIComponent(location.hash.slice(7)))}})}}).catch(()=>{});
 
 /* ---------- Hero stars ---------- */
 const g=$('stars');if(g){let s='',seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
@@ -343,3 +388,5 @@ for(let i=0;i<70;i++){s+=`<circle class="twinkle" cx="${(r()*600).toFixed(1)}" c
   });
 })();
 
+/* Skip link: the page uses #/routes, so move focus by hand instead of changing the address */
+(()=>{const k=document.getElementById('skiplink');if(k)k.addEventListener('click',e=>{e.preventDefault();const m=document.querySelector('main');const h=[...document.querySelectorAll('main [data-page]')].find(x=>!x.hidden&&x.offsetParent!==null);const t=(h&&h.querySelector('h1,h2'))||m;if(!t.hasAttribute('tabindex'))t.setAttribute('tabindex','-1');t.focus();});})();

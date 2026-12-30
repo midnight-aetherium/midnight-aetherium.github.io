@@ -1,0 +1,126 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Midnight Aetherium//Briefings//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Midnight Aetherium: coming up
+X-WR-TIMEZONE:Asia/Manila
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+X-PUBLISHED-TTL:PT6H
+BEGIN:VEVENT
+UID:4ace8a90f8ba9975be51@midnight-aetherium.github.io
+DTSTAMP:20261230T201750Z
+DTSTART:20261230T190000Z
+DTEND:20261230T193000Z
+SUMMARY:Fed minutes from the December meeting
+DESCRIPTION:Central bank · From the 2026-12-30 briefing
+URL:https://financefeeds.com/nasdaq-today-index-closes-down-0-37-as-cuba-st
+ rike-and-looming-chip-law-hit-tech/
+END:VEVENT
+BEGIN:VEVENT
+UID:da1247bc42ad79235ba0@midnight-aetherium.github.io
+DTSTAMP:20261230T201750Z
+DTSTART:20261230T193000Z
+DTEND:20261230T200000Z
+SUMMARY:Premier League: Fulham v Arsenal
+DESCRIPTION:Sports · From the 2026-12-30 briefing
+URL:https://www.footballwebpages.co.uk/premier-league/20261230
+END:VEVENT
+BEGIN:VEVENT
+UID:eb9f5fa586dda3439611@midnight-aetherium.github.io
+DTSTAMP:20261230T201750Z
+DTSTART:20261230T201500Z
+DTEND:20261230T204500Z
+SUMMARY:Premier League: Aston Villa v Liverpool
+DESCRIPTION:Sports · From the 2026-12-30 briefing
+URL:https://www.footballwebpages.co.uk/premier-league/20261230
+END:VEVENT
+BEGIN:VEVENT
+UID:92c8bf469e0b80be7d36@midnight-aetherium.github.io
+DTSTAMP:20261230T201750Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:US chip export control law takes effect
+DESCRIPTION:Tech · From the 2026-12-30 briefing
+URL:https://financefeeds.com/nasdaq-today-index-closes-down-0-37-as-cuba-st
+ rike-and-looming-chip-law-hit-tech/
+END:VEVENT
+BEGIN:VEVENT
+UID:4132d2522da76b3233bc@midnight-aetherium.github.io
+DTSTAMP:20261230T201750Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:Werwulf opens internationally
+DESCRIPTION:Film · From the 2026-12-30 briefing
+URL:https://au.variety.com/2026/film/news/christmas-box-office-avengers-doo
+ msday-dominates-jumanji-3-starts-strong-44049/
+END:VEVENT
+BEGIN:VEVENT
+UID:199499d7839284947767@midnight-aetherium.github.io
+DTSTAMP:20261230T201750Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+TRANSP:TRANSPARENT
+SUMMARY:60th World Day of Peace
+DESCRIPTION:Event · From the 2026-12-30 briefing
+URL:https://www.philstar.com/headlines/2026/12/29/2579750/cbcp-digital-addi
+ ction-harming-families
+END:VEVENT
+BEGIN:VEVENT
+UID:364581fe912b47630a49@midnight-aetherium.github.io
+DTSTAMP:20261230T201750Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+TRANSP:TRANSPARENT
+SUMMARY:More vloggers due at NBI over Marcos health claims
+DESCRIPTION:Politics · From the 2026-12-30 briefing
+URL:https://www.philstar.com/headlines/2026/12/29/2579768/nbi-summons-vlogg
+ ers-over-fake-news-marcos-stroke
+END:VEVENT
+BEGIN:VEVENT
+UID:c74551b8e5fa55f6228b@midnight-aetherium.github.io
+DTSTAMP:20261230T201750Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+TRANSP:TRANSPARENT
+SUMMARY:Artificial expands nationwide in US theaters
+DESCRIPTION:Film · From the 2026-12-30 briefing
+URL:https://au.variety.com/2026/film/news/christmas-box-office-avengers-doo
+ msday-dominates-jumanji-3-starts-strong-44049/
+END:VEVENT
+BEGIN:VEVENT
+UID:5ef3abbc433e795f8dce@midnight-aetherium.github.io
+DTSTAMP:20261230T201750Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+TRANSP:TRANSPARENT
+SUMMARY:Special non-working day in Santa Rosa City\, Laguna
+DESCRIPTION:Holiday · From the 2026-12-30 briefing
+URL:https://www.philstar.com/headlines/2026/12/29/2579821/palace-declares-n
+ ew-local-holidays-several-areas-january-february-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:5fe6cf9601fe5751398c@midnight-aetherium.github.io
+DTSTAMP:20261230T201750Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+TRANSP:TRANSPARENT
+SUMMARY:Special non-working day in Tarlac City and Lipa City
+DESCRIPTION:Holiday · From the 2026-12-30 briefing
+URL:https://www.philstar.com/headlines/2026/12/29/2579821/palace-declares-n
+ ew-local-holidays-several-areas-january-february-2027
+END:VEVENT
+BEGIN:VEVENT
+UID:325a34b1086d946ac3d0@midnight-aetherium.github.io
+DTSTAMP:20261230T201750Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+TRANSP:TRANSPARENT
+SUMMARY:Special non-working day in Bulacan (Barasoain anniversary)
+DESCRIPTION:Holiday · From the 2026-12-30 briefing
+URL:https://www.philstar.com/headlines/2026/12/29/2579821/palace-declares-n
+ ew-local-holidays-several-areas-january-february-2027
+END:VEVENT
+END:VCALENDAR
