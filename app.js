@@ -266,16 +266,21 @@ fetch('briefings/archive/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():n
 /* ---------- Hero orbit: the gold ring turns and sways; a diagonal break travels round it ---------- */
 (()=>{const back=document.querySelector('[data-orbit]'),front=document.querySelector('[data-orbit-front]');if(!back||!front)return;
   const cx=+back.dataset.cx,cy=+back.dataset.cy,rx=+back.dataset.rx,ry=+back.dataset.ry,tilt=+back.dataset.tilt;
-  const scales=[...document.querySelectorAll('[data-ring-scale]')],shines=[...document.querySelectorAll('.ring-shine')],gap=document.querySelector('[data-ring-gap]');
+  const scales=[...document.querySelectorAll('[data-ring-scale]')],shines=[...document.querySelectorAll('.ring-shine')],body=document.getElementById('ringBody'),shine=document.getElementById('ringShine');
+  /* The ring is drawn as a band between two ellipses with a real break in it, so the break foreshortens and hides
+     like part of the ring as it travels round. Both cut edges slant across the band, like the original artwork. */
+  const O={x:cx,y:cy+3.6,a:rx+5.6,b:ry+7.2},I={x:cx,y:cy-1.6,a:rx-5.2,b:ry-4.6},M={x:cx,y:cy+1.6,a:rx+.6,b:ry+2.4};
+  const GAP=.065,SLANT=.04,N=160,pt=(e,t)=>`${(e.x+e.a*Math.cos(t)).toFixed(2)},${(e.y+e.b*Math.sin(t)).toFixed(2)}`;
+  const arc=(e,t0,t1)=>{let d='';for(let i=0;i<=N;i++){d+=(i?'L':'')+pt(e,t0+(t1-t0)*i/N)}return d};
+  const ringPath=g=>'M'+arc(O,g+GAP,g+2*Math.PI)+'L'+arc(I,g+2*Math.PI-SLANT,g+GAP-SLANT)+'Z';
+  const shinePath=g=>'M'+arc(M,g+GAP+.01,g+2*Math.PI-.01);
   const still=matchMedia('(prefers-reduced-motion: reduce)');
   function frame(t){const s=t/1000,m=still.matches;
     const sway=m?0:4*Math.sin(s*.21),k=m?1:1+.14*Math.sin(s*.16+.8);
     const rot=`rotate(${(tilt+sway).toFixed(3)} ${cx} ${cy})`;back.setAttribute('transform',rot);front.setAttribute('transform',rot);
     scales.forEach(e=>e.setAttribute('transform',`translate(0 ${cy}) scale(1 ${k.toFixed(4)}) translate(0 ${-cy})`));
     shines.forEach(e=>e.setAttribute('stroke-dashoffset',m?'0':(-(s*38)%990).toFixed(1)));
-    if(gap){const a=m?.42:.42+s*.3,x=cx+rx*Math.cos(a),y=cy+(ry+1.2)*Math.sin(a);
-      const tan=Math.atan2((ry+1.2)*Math.cos(a),-rx*Math.sin(a))*180/Math.PI;   /* direction of the ring here */
-      gap.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(tan+90+38).toFixed(1)})`)}}
+    if(body){const g=m?.42:.42+s*.3;body.setAttribute('d',ringPath(g));if(shine)shine.setAttribute('d',shinePath(g))}}
   let raf=0;const loop=t=>{if(document.body.dataset.route==='home'||!document.body.dataset.route)frame(t);raf=still.matches?0:requestAnimationFrame(loop)};
   frame(0);if(!still.matches)raf=requestAnimationFrame(loop);
   still.addEventListener('change',()=>{cancelAnimationFrame(raf);frame(0);if(!still.matches)raf=requestAnimationFrame(loop)});
