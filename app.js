@@ -262,6 +262,30 @@ renderBriefs(briefs);
 fetch('briefings/feed.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items)renderBriefs(j.items,j.audio)}).catch(()=>{});
 fetch('briefings/archive/index.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.months)){ARCH.idx=j;const want=location.hash.startsWith('#/refs/')?decodeURIComponent(location.hash.slice(7)).split('/')[1]||'':'';if(want)loadMonth(want.slice(0,7)).then(n=>{if(n&&window.__rebrief){window.__rebrief();window.renderRefs(decodeURIComponent(location.hash.slice(7)))}})}}).catch(()=>{});
 
+
+/* ---------- Hero orbit: the gold ring turns and sways; two gold studs ride it on their own ---------- */
+(()=>{const back=document.querySelector('[data-orbit]'),front=document.querySelector('[data-orbit-front]');if(!back||!front)return;
+  const cx=+back.dataset.cx,cy=+back.dataset.cy,rx=+back.dataset.rx,ry=+back.dataset.ry,tilt=+back.dataset.tilt;
+  const NS='http://www.w3.org/2000/svg',scales=[...document.querySelectorAll('[data-ring-scale]')],shines=[...document.querySelectorAll('.ring-shine')];
+  const bS=back.querySelector('[data-studs-back]'),fS=front.querySelector('[data-studs-front]');
+  const studs=[0,1].map(()=>{const g=document.createElementNS(NS,'g'),c=document.createElementNS(NS,'circle'),h=document.createElementNS(NS,'circle');
+    c.setAttribute('fill','url(#studGold)');c.setAttribute('stroke','#6e4b12');c.setAttribute('stroke-width','.7');h.setAttribute('fill','#fffbe8');h.setAttribute('opacity','.85');g.append(c,h);return {g,c,h}});
+  const still=matchMedia('(prefers-reduced-motion: reduce)');
+  function frame(t){const s=t/1000;
+    const sway=still.matches?0:4*Math.sin(s*.21),k=still.matches?1:1+.14*Math.sin(s*.16+.8);
+    const rot=`rotate(${(tilt+sway).toFixed(3)} ${cx} ${cy})`;back.setAttribute('transform',rot);front.setAttribute('transform',rot);
+    const sc=`translate(0 ${cy}) scale(1 ${k.toFixed(4)}) translate(0 ${-cy})`;scales.forEach(e=>e.setAttribute('transform',sc));
+    shines.forEach(e=>e.setAttribute('stroke-dashoffset',still.matches?'0':(-(s*38)%990).toFixed(1)));
+    const th=still.matches?.65:s*.33;
+    studs.forEach((d,i)=>{const a=th+i*Math.PI,sn=Math.sin(a),x=cx+rx*Math.cos(a),y=cy+(ry+1.2)*k*sn,r=7.4*(1+.2*sn);
+      d.c.setAttribute('cx',x.toFixed(2));d.c.setAttribute('cy',y.toFixed(2));d.c.setAttribute('r',r.toFixed(2));
+      d.h.setAttribute('cx',(x-r*.35).toFixed(2));d.h.setAttribute('cy',(y-r*.38).toFixed(2));d.h.setAttribute('r',(r*.28).toFixed(2));
+      const want=sn>=0?fS:bS;if(d.g.parentNode!==want)want.appendChild(d.g)})}
+  let raf=0;const loop=t=>{if(document.body.dataset.route==='home'||!document.body.dataset.route)frame(t);raf=still.matches?0:requestAnimationFrame(loop)};
+  frame(0);if(!still.matches)raf=requestAnimationFrame(loop);
+  still.addEventListener('change',()=>{cancelAnimationFrame(raf);frame(0);if(!still.matches)raf=requestAnimationFrame(loop)});
+})();
+
 /* ---------- Hero stars ---------- */
 const g=$('stars');if(g){let s='',seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
 for(let i=0;i<70;i++){s+=`<circle class="twinkle" cx="${(r()*600).toFixed(1)}" cy="${(r()*600).toFixed(1)}" r="${(r()*1.6+.4).toFixed(2)}" opacity="${(r()*.6+.3).toFixed(2)}"/>`}g.innerHTML=s}
