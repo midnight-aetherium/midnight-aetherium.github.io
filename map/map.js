@@ -1,7 +1,12 @@
 /* Knox County map. Draws the game's own shapes on a canvas; no picture tiles, no libraries.
-   LIVE_URL: where player positions come from. Empty = no live players. Answer expected:
-   {"updated": <unix seconds>, "players": [{"name": "Ann", "x": 10620, "y": 9550, "z": 0}]} */
-const LIVE_URL = '', LIVE_EVERY = 10e3, DEMO = new URLSearchParams(location.search).has('demo') || document.documentElement.hasAttribute('data-demo');
+   Live players: friends open a personal link once (#friends=...). It holds the private address, which is kept in
+   that browser only and is never written in this file. The address answers people on Tailscale only:
+   {"server": true, "players": [{"name": "Ann", "x": 10620, "y": 9550, "z": 0, "age": 2, "inside": false}]} */
+const LIVE_EVERY = 5e3, DEMO = new URLSearchParams(location.search).has('demo') || document.documentElement.hasAttribute('data-demo'), KEY = 'pzmap.friends';
+const store = {get: () => { try { return localStorage.getItem(KEY) || ''; } catch { return ''; } }, set: v => { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch {} }};
+const goodAddress = u => { try { const a = new URL(u); return a.protocol === 'https:' && a.hostname.endsWith('.ts.net') ? a.origin + a.pathname.replace(/\/+$/, '') : ''; } catch { return ''; } };
+let LIVE_URL = goodAddress(store.get());
+{ const m = location.hash.match(/friends=([\w-]+)/); if (m) { try { const a = goodAddress(atob(m[1].replace(/-/g, '+').replace(/_/g, '/'))); if (a) { LIVE_URL = a; store.set(a); } } catch {} try { history.replaceState(null, '', location.pathname + location.search); } catch {} } }
 const $ = id => document.getElementById(id), cv = $('c'), cx = cv.getContext('2d');
 const COL = {army:'#7fa36b',police:'#6f9bff',gun:'#ff7a5c',medical:'#ff8fa3',pharmacy:'#f7b2d0',fire:'#ff5a4f',gas:'#ffc861',tools:'#e09a4f',mechanic:'#b9a18a',books:'#b69cff',school:'#8fd3ff',food:'#7be08c',camping:'#58c9a8',storage:'#9aa6bd',eat:'#ffa77a',shop:'#e5d38a',church:'#d8d0f5',public:'#86a8c9',farm:'#c8b06a',home:'#43557c',other:'#354365'};
 const PIN = ['#ffd166','#7ee0c3','#ff9fb2','#9cc4ff','#d3a8ff','#ffb27a','#a8e06c','#f0e08a'];
@@ -58,7 +63,7 @@ function draw() {
   cx.setTransform(dpr, 0, 0, dpr, 0, 0);
   const box = [], free = (x, y, W, H) => { if (box.some(b => x < b[2] && x + W > b[0] && y < b[3] && y + H > b[1])) return false; box.push([x, y, x + W, y + H]); return true; };
   if (on.size) { const r = Math.min(8, Math.max(3.2, k * 9)); for (const b of D.bl) { const id = D.cats[b.c][0]; if (!on.has(id)) continue; const [x, y] = toS(b.cx, b.cy, m); if (x < -9 || y < -9 || x > w + 9 || y > h + 9) continue; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fillStyle = COL[id]; cx.fill(); cx.lineWidth = 1.5; cx.strokeStyle = '#070b14'; cx.stroke(); } }
-  const pts = players.map(p => [p, ...toS(p.x, p.y, m)]); pts.forEach(([p, x, y]) => box.push([x - 16, y - 16, x + 16 + p.name.length * 8, y + 16]));
+  const pts = players.filter(p => p.x != null).map(p => [p, ...toS(p.x, p.y, m)]); pts.forEach(([p, x, y]) => box.push([x - 16, y - 16, x + 16 + p.name.length * 8, y + 16]));
   cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.lineJoin = 'round';
   const text = (t, x, y, font, col, W, a = 0) => { cx.font = font; cx.save(); cx.translate(x, y); if (a) cx.rotate(a); cx.lineWidth = 3.5; cx.strokeStyle = 'rgba(7,11,20,.85)'; cx.strokeText(t, 0, 0); cx.fillStyle = col; cx.fillText(t, 0, 0); cx.restore(); };
   const lab = (l, size, font, col, up) => { const [x, y] = toS(l[2], l[3], m), t = up ? l[0].toUpperCase() : l[0]; if (x < -90 || y < -20 || x > w + 90 || y > h + 20) return; cx.font = font; const W2 = cx.measureText(t).width; if (free(x - W2 / 2 - 4, y - size / 2 - 3, W2 + 8, size + 6)) text(t, x, y, font, col, W2); };
@@ -69,7 +74,8 @@ function draw() {
   for (const [p, x, y] of pts) { cx.globalAlpha = p.old ? .5 : 1; cx.beginPath(); cx.arc(x, y, 15, 0, 7); cx.fillStyle = p.c + '33'; cx.fill(); cx.beginPath(); cx.arc(x, y, 7.5, 0, 7); cx.fillStyle = p.c; cx.fill(); cx.lineWidth = 2.5; cx.strokeStyle = '#070b14'; cx.stroke(); cx.textAlign = 'left'; text(p.name, x + 14, y, '600 13px Inter,sans-serif', '#fff'); cx.textAlign = 'center'; cx.globalAlpha = 1; }
   if (popAt) { const [x, y] = toS(...popAt, m), e = $('pop'), hw = e.offsetWidth / 2 + 8; e.style.left = Math.min(w - hw, Math.max(hw, x)) + 'px'; e.style.top = Math.max(e.offsetHeight + 22, y) + 'px'; e.style.visibility = x < 0 || y < 0 || x > w || y > h ? 'hidden' : ''; }
 }
-function frame() { if (dirty && D) { dirty = false; draw(); } requestAnimationFrame(frame); }
+function glide() { const t = performance.now(); for (const p of players) if (p.g) { const f = Math.min(1, (t - p.g.t) / p.g.d); p.x = p.g.x + (p.g.tx - p.g.x) * f; p.y = p.g.y + (p.g.ty - p.g.y) * f; if (f === 1) p.g = null; if (p.name === follow) { V.x = p.x; V.y = p.y; } need(); } }
+function frame() { if (D) glide(); if (dirty && D) { dirty = false; draw(); } requestAnimationFrame(frame); }
 function size() { dpr = Math.min(2, devicePixelRatio || 1); w = innerWidth; h = innerHeight; cv.width = w * dpr; cv.height = h * dpr; if (D) clampV(); need(); }
 
 /* ---------- where is this ---------- */
@@ -83,7 +89,7 @@ function pop(x, y, title, sub) { popAt = [x, y]; const e = $('pop'); e.innerHTML
 function closePop() { popAt = hit = null; $('pop').hidden = true; need(); }
 function tap(sx, sy) {
   menu(false); $('res').hidden = true;
-  const m = M(), p = players.find(p => { const [x, y] = toS(p.x, p.y, m); return Math.hypot(x - sx, y - sy) < 18; }); if (p) { hit = null; return pop(p.x, p.y, p.name, place(p.x, p.y)); }
+  const m = M(), p = players.find(p => { if (p.x == null) return false; const [x, y] = toS(p.x, p.y, m); return Math.hypot(x - sx, y - sy) < 18; }); if (p) { hit = null; return pop(p.x, p.y, p.name, whereIs(p)); }
   const [x, y] = toW(sx, sy, m); if (x < 0 || y < 0 || x > D.w || y > D.h) return closePop();
   let b = S() > .25 ? pick(x, y) : null;
   if (!b && on.size) { let d = 14; for (const q of D.bl) if (on.has(D.cats[q.c][0])) { const [a, c] = toS(q.cx, q.cy, m), e = Math.hypot(a - sx, c - sy); if (e < d) { d = e; b = q; } } }
@@ -126,19 +132,29 @@ function chips() {
 
 /* ---------- players ---------- */
 const colOf = n => { let a = 7; for (const c of n) a = a * 31 + c.charCodeAt(0) >>> 0; return PIN[a % PIN.length]; };
+const whereIs = p => p.x == null ? (p.inside ? 'Inside a vehicle' : 'Just joined, no position yet') : (p.inside ? 'Inside a vehicle, ' : '') + place(p.x, p.y) + (p.age > 90 ? `, ${Math.round(p.age / 60)} min ago` : '');
 function list() {
   if (!D || $('plbox').hidden) return;
-  $('pl').innerHTML = players.map((p, i) => `<button class="row" data-i="${i}" aria-pressed="${follow === p.name}"><span class="av" style="--c:${p.c}">${esc(p.name[0].toUpperCase())}</span><span><b>${esc(p.name)}</b><small>${esc(place(p.x, p.y))}</small></span></button>`).join('');
+  $('pl').innerHTML = players.map((p, i) => `<button class="row" data-i="${i}" aria-pressed="${follow === p.name}"><span class="av" style="--c:${p.c}">${esc(p.name[0].toUpperCase())}</span><span><b>${esc(p.name)}${p.you ? ' (only you see this)' : ''}</b><small>${esc(whereIs(p))}</small></span></button>`).join('');
 }
-$('pl').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const p = players[b.dataset.i]; follow = follow === p.name ? null : p.name; if (follow) { go(p.x, p.y, Math.max(V.k, 1)); menu(false); } list(); };
+$('pl').onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const p = players[b.dataset.i]; if (!p || p.x == null) return; follow = follow === p.name ? null : p.name; if (follow) { go(p.x, p.y, Math.max(V.k, 1)); menu(false); } list(); };
 function show(d) {
-  const now = Date.now() / 1e3, age = now - (d.updated || 0), prev = Object.fromEntries(players.map(p => [p.name, p]));
-  players = (d.players || []).filter(p => p.name && isFinite(p.x) && isFinite(p.y)).map(p => ({name: String(p.name).slice(0, 40), x: +p.x, y: +p.y, c: prev[p.name]?.c || colOf(p.name), old: age > 120}));
-  $('plnote').textContent = !players.length ? 'Nobody to show right now.' : (age < 60 ? 'Updated just now.' : `Updated ${Math.round(age / 60)} min ago.`) + ' Tap a name to follow.';
-  const f = players.find(p => p.name === follow); if (f) { V.x = f.x; V.y = f.y; } else follow = null; list(); need();
+  const prev = Object.fromEntries(players.map(p => [p.name, p]));
+  players = (Array.isArray(d.players) ? d.players : []).filter(p => p && p.name).slice(0, 64).map(p => {
+    const o = prev[p.name], on = isFinite(p.x) && isFinite(p.y) && p.x != null, n = {name: String(p.name).slice(0, 40), age: +p.age || 0, inside: !!p.inside, you: !!p.you, c: colOf(String(p.name)), x: on ? +p.x : null, y: on ? +p.y : null, old: p.age > 90};
+    if (on && o && o.x != null) { const far = Math.hypot(o.x - n.x, o.y - n.y); if (far > .5 && far < 400) { n.g = {x: o.x, y: o.y, tx: n.x, ty: n.y, t: performance.now(), d: matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1800}; n.x = o.x; n.y = o.y; } }
+    return n; });
+  $('plnote').textContent = d.server === false ? 'The game server is off or restarting.' : !players.length ? 'Nobody to show right now.' : 'Live. Tap a name to follow.';
+  const f = players.find(p => p.name === follow); if (!f || f.x == null) follow = null; else if (!f.g) { V.x = f.x; V.y = f.y; } list(); need();
 }
-async function live() { try { const r = await fetch(LIVE_URL, {cache: 'no-store'}); if (!r.ok) throw 0; show(await r.json()); $('plbox').hidden = false; list(); } catch { if (!$('plbox').hidden) $('plnote').textContent = 'Live positions are not available right now.'; } setTimeout(live, document.hidden ? 6e4 : LIVE_EVERY); }
-function demo() { $('demo').hidden = false; $('plbox').hidden = false; let t = 0; const R = [['Example A', D.st.find(s => /Dixie/.test(s[0]))], ['Example B', D.st.find(s => /Main St/.test(s[0]) && s.seg[4] > 100)], ['Example C', null]]; const step = () => { t += .01; show({updated: Date.now() / 1e3, players: R.map(([n, s], i) => { if (!s) return {name: n, x: 10180 + Math.sin(t * 5) * 40, y: 10190 + Math.cos(t * 4) * 30}; const p = s[1], a = (Math.sin(t + i) + 1) / 2, j = Math.min(p.length / 2 - 2, a * (p.length / 2 - 1) | 0), f = a * (p.length / 2 - 1) - j; return {name: n, x: p[2 * j] + (p[2 * j + 2] - p[2 * j]) * f, y: p[2 * j + 1] + (p[2 * j + 3] - p[2 * j + 1]) * f}; })}); }; step(); setInterval(step, 1500); }
+async function live() {
+  if (!LIVE_URL) return;
+  try { const r = await fetch(LIVE_URL + '/players', {cache: 'no-store', credentials: 'omit'}); if (r.status === 403) throw new Error('no'); if (!r.ok) throw 0; const d = await r.json(); if (LIVE_URL) show(d); }
+  catch (e) { players = []; follow = null; list(); need(); $('plnote').textContent = e && e.message === 'no' ? 'Tailscale does not recognise you. Sign in with the account jollymidnight invited.' : 'Players cannot be loaded. Check that Tailscale says Connected. If your browser asks to reach devices on your local network, choose Allow.'; }
+  setTimeout(live, document.hidden ? 6e4 : LIVE_EVERY);
+}
+$('forget').onclick = () => { LIVE_URL = ''; store.set(''); players = []; follow = null; $('plbox').hidden = true; need(); };
+function demo() { $('demo').hidden = false; $('plbox').hidden = false; let t = 0; const R = [['Example A', D.st.find(s => /Dixie/.test(s[0]))], ['Example B', D.st.find(s => /Main St/.test(s[0]) && s.seg[4] > 100)], ['Example C', null]]; const step = () => { t += .01; show({players: R.map(([n, s], i) => { if (!s) return {name: n, x: 10180 + Math.sin(t * 5) * 40, y: 10190 + Math.cos(t * 4) * 30}; const p = s[1], a = (Math.sin(t + i) + 1) / 2, j = Math.min(p.length / 2 - 2, a * (p.length / 2 - 1) | 0), f = a * (p.length / 2 - 1) - j; return {name: n, x: p[2 * j] + (p[2 * j + 2] - p[2 * j]) * f, y: p[2 * j + 1] + (p[2 * j + 3] - p[2 * j + 1]) * f}; })}); }; step(); setInterval(step, 1500); }
 
 /* ---------- start ---------- */
 (async () => {
@@ -149,6 +165,6 @@ function demo() { $('demo').hidden = false; $('plbox').hidden = false; let t = 0
     build(); chips();
     const s = location.hash.slice(1).split(/[,x]/).map(Number); if (s.length > 1 && s.every(isFinite)) V = {x: s[0], y: s[1], k: s[2] || 1}; else V = {x: D.w / 2, y: D.h / 2, k: minK()};
     clampV(); $('load').hidden = true; need(); document.fonts?.ready.then(need);
-    if (DEMO) demo(); else if (LIVE_URL) live();
+    if (DEMO) { $('forget').hidden = true; demo(); } else if (LIVE_URL) { $('plbox').hidden = false; $('plnote').textContent = 'Connecting…'; live(); }
   } catch (e) { console.error(e); $('load').textContent = 'The map did not load. Check your connection and open the page again.'; }
 })();
