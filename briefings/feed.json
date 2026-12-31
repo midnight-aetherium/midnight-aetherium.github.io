@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:07:26+08:00",
+ "updated": "2027-01-01T00:05:43+08:00",
  "items": [
   {
    "channel": "hobby-firearms",
@@ -603,22 +603,6 @@
    "seconds": 261,
    "url": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-26.mp3",
    "vtt": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-26.vtt"
-  },
-  {
-   "show": "news",
-   "date": "2026-12-25",
-   "title": "News Desk",
-   "seconds": 484,
-   "url": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-25.mp3",
-   "vtt": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-25.vtt"
-  },
-  {
-   "show": "market",
-   "date": "2026-12-25",
-   "title": "Market Desk",
-   "seconds": 264,
-   "url": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-25.mp3",
-   "vtt": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-25.vtt"
   },
   {
    "show": "weekly",
