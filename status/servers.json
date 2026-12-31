@@ -1,9 +1,9 @@
 {
- "checked": "2027-01-01T04:06:17+08:00",
+ "checked": "2027-01-01T04:48:33+08:00",
  "servers": [
   {
    "game": "Project Zomboid",
-   "state": "busy",
+   "state": "up",
    "players": 0,
    "next_restart": 1798761600
   }
