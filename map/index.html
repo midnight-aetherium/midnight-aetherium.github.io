@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knox County map · Midnight Aetherium</title>
+<meta name="description" content="Interactive map of our Project Zomboid server, with the added towns.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#070b14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--void:#070b14;--card:rgba(11,17,31,.9);--line:rgba(165,180,207,.16);--gold:#d4af64;--text:#eef2ff;--soft:#a5b4cf;--dim:#8191ae;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--void);color:var(--text);font:14px/1.5 Inter,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none}canvas.drag{cursor:grabbing}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#top{position:fixed;top:14px;left:14px;width:min(330px,calc(100vw - 28px));display:flex;flex-direction:column;gap:10px;max-height:calc(100dvh - 28px);pointer-events:none}
+#top>*{pointer-events:auto}
+#head{padding:12px 14px}
+#head a{color:var(--dim);font-size:12.5px;text-decoration:none}#head a:hover{color:var(--gold)}
+h1{font:600 19px/1.25 Cinzel,Georgia,serif;letter-spacing:.02em;margin:2px 0 10px}
+#q{width:100%;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:16px}
+#q::placeholder{color:var(--dim)}
+#res{margin:8px 0 0;padding:0;list-style:none;max-height:260px;overflow:auto}#res button{width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:8px}#res button:hover,#res button:focus-visible{background:rgba(255,255,255,.07)}#res small{color:var(--dim);display:block}
+#panel{overflow:auto;padding:4px 14px 12px}
+details{border-top:1px solid var(--line)}details:first-child{border:0}summary{min-height:42px;display:flex;align-items:center;cursor:pointer;font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";margin-left:auto;width:8px;height:8px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg) translate(-2px,-2px)}details[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:none;font-size:12.5px;color:var(--soft)}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}.chip[aria-pressed=true]{background:rgba(212,175,100,.16);border-color:var(--gold);color:var(--text)}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px 8px;margin:0 -8px;width:calc(100% + 16px)}.row:hover{background:rgba(255,255,255,.06)}.row[aria-pressed=true]{background:rgba(212,175,100,.14)}
+.row b{font-weight:600}.row small{display:block;color:var(--soft)}.av{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13px;color:#0b1120;background:var(--c)}
+.note{color:var(--soft);font-size:13px;margin:0 0 10px}
+#ctl{position:fixed;right:14px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+#ctl button{width:46px;height:46px;background:none;border:0;display:grid;place-items:center}#ctl button+button{border-top:1px solid var(--line)}#ctl button:hover{background:rgba(255,255,255,.08)}#ctl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#ctl [aria-pressed=true]{color:var(--gold)}
+#pos{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));padding:5px 13px;border-radius:999px;font:500 12px/1.5 "JetBrains Mono",monospace;color:var(--soft);white-space:nowrap;pointer-events:none}
+#pop{position:fixed;max-width:260px;padding:11px 14px;transform:translate(-50%,calc(-100% - 14px));font-size:13px}#pop b{display:block;font-size:14px}#pop p{margin:2px 0 0;color:var(--soft)}#pop button{margin-top:8px;border:1px solid var(--line);background:none;border-radius:8px;padding:6px 10px;font-size:12.5px}
+#demo{position:fixed;top:14px;right:14px;padding:8px 14px;color:var(--gold);font-size:13px}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--soft)}
+[hidden]{display:none!important}
+#credit{color:var(--dim);font-size:11.5px;margin:10px 0 0;line-height:1.45}
+#hr{display:flex;align-items:center;justify-content:space-between;gap:10px}#mt{display:none;align-items:center;min-height:38px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:none;font-size:13px}#mt[aria-expanded=true]{border-color:var(--gold);color:var(--gold)}#pos:empty{display:none}
+@media(max-width:640px){#top{left:10px;top:10px;width:calc(100vw - 20px)}#panel{max-height:52dvh}#panel:not(.open){display:none}#mt{display:inline-flex}h1{margin:0}#hr{margin:2px 0 8px}#demo{top:auto;bottom:62px;right:auto;left:10px;max-width:calc(100vw - 90px)}#pos{left:10px;transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" role="application" aria-label="Map of Knox County. Drag to move, scroll or use plus and minus to zoom, arrow keys to pan."></canvas>
+<div id="load" role="status">Loading the map…</div>
+<div id="top">
+  <div id="head" class="card"><a href="../">&larr; Midnight Aetherium</a><div id="hr"><h1>Knox County</h1><button id="mt" aria-expanded="false" aria-controls="panel">Menu</button></div>
+    <input id="q" type="search" placeholder="Find a town, street or place" aria-label="Find a town, street or place" autocomplete="off"><ul id="res" hidden></ul></div>
+  <div id="panel" class="card">
+    <details id="plbox" open hidden><summary>Players</summary><p class="note" id="plnote"></p><div id="pl"></div></details>
+    <details id="catbox"><summary>Show on the map</summary><div class="chips" id="cats"></div></details>
+    <details><summary>Towns</summary><div class="chips" id="towns"></div></details>
+    <p id="credit">Drawn from the game's own map data, plus our server's map mods. Project Zomboid is &copy; The Indie Stone. Fan-made, not affiliated.</p>
+  </div>
+</div>
+<div id="demo" class="card" hidden>Example players, not real positions</div>
+<div id="ctl" class="card">
+  <button id="zi" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button id="zo" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  <button id="iso" aria-label="In-game angle" aria-pressed="false" title="In-game angle"><svg viewBox="0 0 24 24"><path d="M12 5 22 12 12 19 2 12z"/></svg></button>
+  <button id="all" aria-label="Show the whole map" title="Whole map"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</div>
+<div id="pos" class="card"></div>
+<div id="pop" class="card" hidden></div>
+<script src="map.js?v=1"></script>
+</body>
+</html>
