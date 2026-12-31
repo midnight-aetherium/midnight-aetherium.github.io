@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-31T15:22:37+08:00",
+ "updated": "2026-12-31T15:53:47+08:00",
  "items": [
+  {
+   "channel": "ph-markets",
+   "date": "2026-12-31",
+   "stamp": "2026-12-31_1549",
+   "text": "## 🇵🇭 PSE close — Thu Dec 31\nNo recap today: the PSE is closed for New Year's Eve (and stays closed on New Year's Day).\n**Next recap:** Mon Jan 4, 2027, after the 3:00 PM close (Manila time).\n-# Educational market commentary, not financial advice.",
+   "refs": []
+  },
   {
    "channel": "us-markets",
    "date": "2026-12-31",
