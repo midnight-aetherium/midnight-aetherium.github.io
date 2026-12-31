@@ -2,6 +2,15 @@
  "month": "2027-01",
  "items": [
   {
+   "channel": "us-markets",
+   "date": "2027-01-01",
+   "stamp": "2027-01-01_0528",
+   "text": "## 🇺🇸 US trend check — Thu Dec 31 session\n**Bottom line:** Broken, and a little more clearly now. The S&P 500 finished the year under its 200-day average for a second day, and tech and chips weakened further.\n**Market health:** S&P 500 about 1% under its 200-day average (yesterday it was right on the line) and under its 50-day average too: the broad trend reads as down · fear gauge still calm, but edging toward nervous\n**Tech & chips:** the Nasdaq-100 is about 1.5% under its 50-day average and now reads as a downtrend. Chip stocks (SMH) slid to about 8% under their 50-day average.\n**Crypto trend:** Bitcoin and Ether still in downtrends, well below their long-term averages, but both rose again and have been beating tech over two weeks.\n**Strongest / weakest vs the Nasdaq (2 weeks):** strongest Palantir, Arista, SMCI, Dell, Nvidia · weakest Micron, Lam Research, Applied Materials, Vertiv, Salesforce\n**What changed:** the break below the 200-day average held for a second close; Broadcom's trend turned up; Micron, Vertiv, Arista and Arm led the decliners.\n**Earnings ahead:** none expected this week, but the earnings calendar couldn't be checked today\n**Watch out for:** chip weakness keeps dragging on tech · news over a long weekend can hit prices all at once at the next open\n-# Data: [Yahoo Finance](<https://finance.yahoo.com/quote/%5EGSPC>)\n-# Educational market commentary, not financial advice.",
+   "refs": [
+    "Yahoo Finance. (2026). *Daily prices for the S&P 500, the Nasdaq-100, chip stocks and crypto* [Data set]. Retrieved December 31, 2026, from https://finance.yahoo.com/"
+   ]
+  },
+  {
    "channel": "daily-news",
    "date": "2027-01-01",
    "stamp": "2027-01-01_0525",
@@ -29,6 +38,21 @@
     "Wong, C. M. (2026, December 31). *Andy Cohen closes out 2026 by revealing his engagement to boyfriend Kevin Sobieski*. HuffPost via Yahoo. https://www.yahoo.com/entertainment/celebrity/articles/andy-cohen-closes-2026-revealing-185520962.html",
     "Yahoo Finance. (2026, December 31). *Stock market today: Dow, S&P 500, Nasdaq notch single-digit gains in 2026 despite late-year slump*. https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html",
     "Yahoo News. (2026, December 31). *Trump says he ordered US to launch precision strike on Cuba: Live updates*. https://www.yahoo.com/news/politics/live/trump-says-he-ordered-us-to-launch-precision-strike-on-cuba-live-updates-143038679.html"
+   ]
+  },
+  {
+   "channel": "market-briefing",
+   "date": "2027-01-01",
+   "stamp": "2027-01-01_0525",
+   "text": "## 📊 Markets briefing — Fri Jan 1 · after Thursday's US close\n**Bottom line:** Risk-off end to 2026: a report that the US is weighing new strikes on Iran sent oil up ~7% and yields sharply higher, while a new copper tariff sent copper soaring ([Benzinga](<https://benzinga.com/markets/equities/26/12/64537621/stock-market-today-copper-tariff-oil-iran-sp500-final-day-2026>)).\n**Stocks:** S&P 500 7,267 (-0.87%) · Nasdaq 24,493 (-0.96%) · Dow 49,521 (-0.88%, under 50k) · VIX 17.5 (+4%, rising but not panicky)\n- All 11 S&P sectors fell; energy held up best ([Benzinga](<https://benzinga.com/markets/equities/26/12/64537621/stock-market-today-copper-tariff-oil-iran-sp500-final-day-2026>))\n- 2026 ends with single-digit gains: S&P roughly +6%, Nasdaq ~+5%, Dow ~+2% ([Yahoo Finance](<https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html>))\n**Big tech:** Nvidia -1.3% · Microsoft -1.1% · Apple -0.8% · Tesla +0.6% (only gainer of the seven)\n**Crypto:** BTC $49,274 (-1.4%, about -43% for 2026) · ETH $1,589 (-0.3%) · ETH/BTC ticked up\n**Commodities:** Brent $90.10 (+6.9%) · WTI ~$80.7 (+5.7%) ([Mansfield Energy](<https://mansfield.energy/2026/12/31/oil-prices-jump-6-on-the-final-day-of-2026/>)) · Copper ~$6.02/lb (+9.9%) as a 15% refined-copper import duty starts today · Gold $3,587 (+1.5%) · Silver $42.54 (+4.8%) · Nat gas n/a\n**FX & rates:** USD/PHP 64.28 (2026 close, -8.5% for the year) ([Philstar](<https://www.philstar.com/business/2026/12/30/2579881/peso-asias-second-worst-performer-ends-2026-64281>)) · EUR/USD 1.054 · USD/JPY 162.97 · US 10-yr 5.21% (+15 bp) ([Wolf Street](<https://wolfstreet.com/2026/12/31/long-term-treasury-yields-spike-20-year-treasury-yield-to-5-62-10-year-to-5-21-it-started-two-weeks-ago/>)) · Dollar index n/a\n**On the calendar:** US and PH markets closed today for New Year's Day; US trading resumes Mon night Manila time. Next week: ISM manufacturing and job openings Tue, ISM services Thu, US jobs report Fri Jan 8 ([Earnings Whispers](<https://www.earningswhispers.com/economic-calendar/20270104>))\n-# Data: [FMP](<https://site.financialmodelingprep.com/>) · news via [Benzinga](<https://benzinga.com/markets/equities/26/12/64537621/stock-market-today-copper-tariff-oil-iran-sp500-final-day-2026>) · [Yahoo Finance](<https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html>)\n-# Educational market commentary, not financial advice.",
+   "refs": [
+    "Benzinga. (2026, December 31). *S&P 500 slides 1% as copper soars, oil jumps: Stock market today*. https://benzinga.com/markets/equities/26/12/64537621/stock-market-today-copper-tariff-oil-iran-sp500-final-day-2026",
+    "Earnings Whispers. (n.d.). *U.S. economic calendar*. Retrieved January 1, 2027, from https://www.earningswhispers.com/economic-calendar/20270104",
+    "Financial Modeling Prep. (2026). *Stock, index, crypto, commodity, forex and Treasury data* [Data set]. Retrieved January 1, 2027, from https://site.financialmodelingprep.com/",
+    "Mansfield Energy. (2026, December 31). *Oil prices jump 6% on the final day of 2026*. https://mansfield.energy/2026/12/31/oil-prices-jump-6-on-the-final-day-of-2026/",
+    "Ta-Asan, K. (2026, December 30). [Peso ends 2026 at 64.28 per dollar]. *The Philippine Star*. https://www.philstar.com/business/2026/12/30/2579881/peso-asias-second-worst-performer-ends-2026-64281",
+    "Wolf Street. (2026, December 31). *Long-term Treasury yields spike, 20-year Treasury yield to 5.62%, 10-year to 5.21%. Makes for a peculiar setup for 2027*. https://wolfstreet.com/2026/12/31/long-term-treasury-yields-spike-20-year-treasury-yield-to-5-62-10-year-to-5-21-it-started-two-weeks-ago/",
+    "Yahoo Finance. (2026, December 31). *Stock market today: Dow, S&P 500, Nasdaq notch single-digit gains in 2026 despite late-year slump*. https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
    ]
   }
  ]
