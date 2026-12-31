@@ -8,46 +8,34 @@ X-WR-TIMEZONE:Asia/Manila
 REFRESH-INTERVAL;VALUE=DURATION:PT6H
 X-PUBLISHED-TTL:PT6H
 BEGIN:VEVENT
-UID:fd72905f848675f47c60@midnight-aetherium.github.io
-DTSTAMP:20261231T204833Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
+UID:3d8b2735a3554688cfec@midnight-aetherium.github.io
+DTSTAMP:20261231T213034Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
 TRANSP:TRANSPARENT
-SUMMARY:United Cup tennis begins in Perth (runs to Jan 10)
-DESCRIPTION:Sports · From the 2026-12-31 briefing
-URL:https://www.atptour.com/en/news/united-cup-2027-preparations
+SUMMARY:Premier League: Arsenal vs Ipswich
+DESCRIPTION:Sports · From the 2027-01-01 briefing
+URL:https://dave.sport/news/premier-league-news-today-31-december-2026/
 END:VEVENT
 BEGIN:VEVENT
-UID:72862581636d496fdd24@midnight-aetherium.github.io
-DTSTAMP:20261231T204833Z
-DTSTART;VALUE=DATE:20270101
-DTEND;VALUE=DATE:20270102
+UID:9b7835fea1c181a17d50@midnight-aetherium.github.io
+DTSTAMP:20261231T213034Z
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
 TRANSP:TRANSPARENT
-SUMMARY:China AI chip export law takes effect
-DESCRIPTION:Tech · From the 2026-12-31 briefing
-URL:https://www.stocktitan.net/articles/stock-market-today-live-december-29
+SUMMARY:Anthropic share lockup eases (up to 303M more shares sellable)
+DESCRIPTION:Markets · From the 2027-01-01 briefing
+URL:https://www.stocktitan.net/articles/stock-market-today-live-december-31
  -2026
 END:VEVENT
 BEGIN:VEVENT
-UID:228ab61f172c160d784a@midnight-aetherium.github.io
-DTSTAMP:20261231T204833Z
-DTSTART;VALUE=DATE:20270104
-DTEND;VALUE=DATE:20270105
+UID:bd6250d3c71b5d450d56@midnight-aetherium.github.io
+DTSTAMP:20261231T213034Z
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
 TRANSP:TRANSPARENT
-SUMMARY:DOH Code White alert for hospitals ends
-DESCRIPTION:Event · From the 2026-12-31 briefing
-URL:https://pia.gov.ph/news/marcos-jr-admin-urges-safer-new-year-celebratio
- ns-as-fireworks-injuries-rise-36/
-END:VEVENT
-BEGIN:VEVENT
-UID:f130a9ce865d5a3549e6@midnight-aetherium.github.io
-DTSTAMP:20261231T204833Z
-DTSTART;VALUE=DATE:20270107
-DTEND;VALUE=DATE:20270108
-TRANSP:TRANSPARENT
-SUMMARY:Epic Games Store mystery giveaway ends
-DESCRIPTION:Games · From the 2026-12-31 briefing
-URL:https://comicbook.com/gaming/news/epic-games-store-launcher-egs-free-ga
- me-december-30-2026/
+SUMMARY:First UFC card of 2027 in Dallas: Rodriguez vs Garcia
+DESCRIPTION:Sports · From the 2027-01-01 briefing
+URL:https://mmanews.com/article/mma-news-today-december-30-2026
 END:VEVENT
 END:VCALENDAR
