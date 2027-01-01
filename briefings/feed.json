@@ -1,6 +1,79 @@
 {
- "updated": "2027-01-02T05:21:42+08:00",
+ "updated": "2027-01-02T05:29:50+08:00",
  "items": [
+  {
+   "channel": "market-briefing",
+   "date": "2027-01-02",
+   "stamp": "2027-01-02_0525",
+   "text": "## 📊 Markets briefing — Sat Jan 2 · US closed Friday for New Year's Day\n**Bottom line:** No new US session, so Thursday's risk-off close stands. Over the holiday Trump said nothing is \"imminent\" against Iran but wouldn't rule out strikes ([Eastern Herald](<https://easternherald.com/market/oil-prices-today-january-1-2027-brent-90-trump-iran-nothing-imminent/>)), and raised US tariffs on Canadian cars and key parts from 25% to 35% ([CryptoTicker](<https://cryptoticker.io/en/crypto-market-january-1-2027/>)). Crypto, the one big market open, slid further.\n**Stocks (Thu close):** S&P 500 7,266 (-0.90%) · Nasdaq 24,493 (-0.96%) · Dow 49,521 (-0.88%) · VIX 17.7 (+5%, a bit nervous)\n**Big tech (Thu):** Nvidia -1.3% · Microsoft -1.1% · Apple -0.8% · Tesla +0.6%. Tesla's Q4 delivery numbers may land as early as today; analysts expect ~477k ([Admiral Markets](<https://admiralmarkets.com/analytics/traders-blog/tesla-q4-2026-deliveries>))\n**Crypto (24h):** BTC $48,057 (-2.6%) · ETH $1,570 (-1.7%) · ETH/BTC edged up. BTC opened 2027 under $50k after a ~44% loss in 2026 ([Cointelegraph](<https://cointelegraph.com/markets/bitcoin-starts-2027-50k-analyst-warns-old-macro-risks>))\n**Commodities (Thu settle, no trading Fri):** Brent $90.33 (+7.1%) · WTI $80.87 (+5.9%) ([Eastern Herald](<https://easternherald.com/market/oil-prices-today-january-1-2027-brent-90-trump-iran-nothing-imminent/>)) · Gold $3,597 (+1.8%) · Silver $42.74 (+5.3%) · Copper and nat gas n/a\n**FX & rates:** USD/PHP 64.28 (2026 close) ([Philstar](<https://www.philstar.com/business/2026/12/30/2579881/peso-asias-second-worst-performer-ends-2026-64281>)) · EUR/USD 1.055 · USD/JPY 162.55 (thin holiday trade) · US 10-yr 5.21% (unchanged since Thu's +15 bp jump) · Dollar index n/a\n**On the calendar:** Quiet weekend. US trading resumes Mon night Manila time. Next week: ISM manufacturing and job openings Tue, ADP and oil inventories Wed, ISM services Thu, December jobs report Fri Jan 8 (November showed -6k jobs) ([Earnings Whispers](<https://www.earningswhispers.com/economic-calendar/20270104>))\n-# Data: [FMP](<https://site.financialmodelingprep.com/>) · [FRED](<https://fred.stlouisfed.org/series/DGS10>) · news via [Eastern Herald](<https://easternherald.com/market/oil-prices-today-january-1-2027-brent-90-trump-iran-nothing-imminent/>) · [Cointelegraph](<https://cointelegraph.com/markets/bitcoin-starts-2027-50k-analyst-warns-old-macro-risks>)\n-# Educational market commentary, not financial advice.",
+   "refs": [
+    "Admiral Markets. (2026, December 23). *Tesla Q4 2026 deliveries: Analysts expect 477,000. Can Tesla break its 497,099 record?* https://admiralmarkets.com/analytics/traders-blog/tesla-q4-2026-deliveries",
+    "CryptoTicker. (2027, January 1). *Crypto market January 1, 2027: Bitcoin at $49,400, Canada tariffs, fake VPN app*. https://cryptoticker.io/en/crypto-market-january-1-2027/",
+    "Earnings Whispers. (n.d.). *U.S. economic calendar*. https://www.earningswhispers.com/economic-calendar/20270104",
+    "Federal Reserve Bank of St. Louis. (2027). *Market yield on U.S. Treasury securities at 10-year constant maturity (DGS10)* [Data set]. FRED. Retrieved January 2, 2027, from https://fred.stlouisfed.org/series/DGS10",
+    "Financial Modeling Prep. (2027). *Index, stock, commodity, forex and crypto prices* [Data set]. Retrieved January 2, 2027, from https://site.financialmodelingprep.com/",
+    "Graham, A. (2027, January 1). *Oil prices today, January 1, 2027: Brent holds at $90.33 close as Trump calls Iran strike 'nothing imminent'*. Eastern Herald. https://easternherald.com/market/oil-prices-today-january-1-2027-brent-90-trump-iran-nothing-imminent/",
+    "Suberg, W. (2027, January 1). *Bitcoin starts 2027 below $50K after 43.6% annual loss*. Cointelegraph. https://cointelegraph.com/markets/bitcoin-starts-2027-50k-analyst-warns-old-macro-risks",
+    "The Philippine Star. (2026, December 30). [Peso closes 2026 at 64.281 per dollar]. https://www.philstar.com/business/2026/12/30/2579881/peso-asias-second-worst-performer-ends-2026-64281"
+   ],
+   "events": [
+    {
+     "date": "2027-01-04",
+     "time": "22:30",
+     "title": "US stock market reopens after New Year holiday",
+     "tag": "Markets",
+     "url": "https://cryptoticker.io/en/crypto-market-january-1-2027/"
+    },
+    {
+     "date": "2027-01-05",
+     "time": "23:00",
+     "title": "US ISM manufacturing index",
+     "tag": "Economy",
+     "url": "https://www.earningswhispers.com/economic-calendar/20270104"
+    },
+    {
+     "date": "2027-01-05",
+     "time": "23:00",
+     "title": "US job openings (JOLTS)",
+     "tag": "Economy",
+     "url": "https://www.earningswhispers.com/economic-calendar/20270104"
+    },
+    {
+     "date": "2027-01-06",
+     "time": "21:15",
+     "title": "US ADP employment change",
+     "tag": "Economy",
+     "url": "https://www.earningswhispers.com/economic-calendar/20270104"
+    },
+    {
+     "date": "2027-01-06",
+     "time": "23:30",
+     "title": "US EIA oil inventories",
+     "tag": "Economy",
+     "url": "https://www.earningswhispers.com/economic-calendar/20270104"
+    },
+    {
+     "date": "2027-01-07",
+     "time": "23:00",
+     "title": "US ISM services index",
+     "tag": "Economy",
+     "url": "https://www.earningswhispers.com/economic-calendar/20270104"
+    },
+    {
+     "date": "2027-01-08",
+     "time": "21:30",
+     "title": "US December jobs report",
+     "tag": "Economy",
+     "url": "https://www.earningswhispers.com/economic-calendar/20270104"
+    },
+    {
+     "date": "2027-01-26",
+     "title": "Fed FOMC meeting begins (two days, Jan 26-27)",
+     "tag": "Central bank",
+     "url": "https://cryptoticker.io/en/crypto-market-january-1-2027/"
+    }
+   ]
+  },
   {
    "channel": "daily-news",
    "date": "2027-01-02",
@@ -751,6 +824,14 @@
    "seconds": 387,
    "url": "https://midnight-aetherium.github.io/briefing-audio/news-2027-01-02.mp3",
    "vtt": "https://midnight-aetherium.github.io/briefing-audio/news-2027-01-02.vtt"
+  },
+  {
+   "show": "market",
+   "date": "2027-01-02",
+   "title": "Market Desk",
+   "seconds": 280,
+   "url": "https://midnight-aetherium.github.io/briefing-audio/market-2027-01-02.mp3",
+   "vtt": "https://midnight-aetherium.github.io/briefing-audio/market-2027-01-02.vtt"
   },
   {
    "show": "news",
