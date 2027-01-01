@@ -1,6 +1,13 @@
 {
- "updated": "2027-01-02T05:29:50+08:00",
+ "updated": "2027-01-02T05:35:07+08:00",
  "items": [
+  {
+   "channel": "us-markets",
+   "date": "2027-01-02",
+   "stamp": "2027-01-02_0528",
+   "text": "## 🇺🇸 US trend check — Fri Jan 01\nNo recap today: US markets were closed for New Year's Day, so the trend picture is the same as Thursday's.\n**Next recap:** Tue Jan 05, about 05:30 Manila time (after Monday's US close).\n-# Educational market commentary, not financial advice.",
+   "refs": []
+  },
   {
    "channel": "market-briefing",
    "date": "2027-01-02",
