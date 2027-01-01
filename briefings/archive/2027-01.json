@@ -2,6 +2,13 @@
  "month": "2027-01",
  "items": [
   {
+   "channel": "ph-markets",
+   "date": "2027-01-01",
+   "stamp": "2027-01-01_1549",
+   "text": "## 🇵🇭 PSE close — Fri Jan 1\nNo recap today: the PSE is closed for New Year's Day. Happy New Year!\n**Next recap:** Mon Jan 4, 2027, after the 3:00 PM close (Manila time).\n-# Educational market commentary, not financial advice.",
+   "refs": []
+  },
+  {
    "channel": "us-markets",
    "date": "2027-01-01",
    "stamp": "2027-01-01_0528",
