@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T23:24:57+08:00",
+ "updated": "2027-01-03T00:01:51+08:00",
  "items": [
   {
    "channel": "crypto-weekend",
@@ -996,22 +996,6 @@
    "vtt": "https://midnight-aetherium.github.io/briefing-audio/weekly-2026-12-27.vtt"
   },
   {
-   "show": "news",
-   "date": "2026-12-27",
-   "title": "News Desk",
-   "seconds": 489,
-   "url": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-27.mp3",
-   "vtt": "https://midnight-aetherium.github.io/briefing-audio/news-2026-12-27.vtt"
-  },
-  {
-   "show": "market",
-   "date": "2026-12-27",
-   "title": "Market Desk",
-   "seconds": 254,
-   "url": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-27.mp3",
-   "vtt": "https://midnight-aetherium.github.io/briefing-audio/market-2026-12-27.vtt"
-  },
-  {
    "show": "weekly",
    "date": "2026-12-20",
    "title": "Weekly Digest",
@@ -1026,14 +1010,6 @@
    "seconds": 1004,
    "url": "https://midnight-aetherium.github.io/briefing-audio/weekly-2026-12-13.mp3",
    "vtt": "https://midnight-aetherium.github.io/briefing-audio/weekly-2026-12-13.vtt"
-  },
-  {
-   "show": "weekly",
-   "date": "2026-12-06",
-   "title": "Weekly Digest",
-   "seconds": 899,
-   "url": "https://midnight-aetherium.github.io/briefing-audio/weekly-2026-12-06.mp3",
-   "vtt": "https://midnight-aetherium.github.io/briefing-audio/weekly-2026-12-06.vtt"
   }
  ]
 }
