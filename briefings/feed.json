@@ -1,6 +1,16 @@
 {
- "updated": "2027-01-02T08:07:23+08:00",
+ "updated": "2027-01-02T08:12:40+08:00",
  "items": [
+  {
+   "channel": "crypto-weekend",
+   "date": "2027-01-02",
+   "stamp": "2027-01-02_0806",
+   "text": "## 🪙 Weekend crypto — Sat Jan 02 morning\n**Bottom line:** Bitcoin and Ether slipped about 2% overnight and both stay in clear downtrends. Stocks are closed for the long weekend, so the wider picture hasn't changed since Thursday.\n**BTC:** $47,337 · downtrend, about 12% under its 50-day average and 29% under its 200-day · momentum weak and fading\n**ETH:** $1,549 · downtrend, about 7% under its 50-day average and 23% under its 200-day · momentum neutral, drifting lower\n**Stocks:** unchanged since Thursday's close (US markets shut Friday for New Year's Day): the S&P 500 sits just under its 200-day average, tech is cloudy and chip stocks are weakest.\n**Watch for Monday:** the first US session of 2027 (close at 5:00 AM Manila on Tuesday), with three days of news to price in; whether the S&P 500 can get back above its 200-day average.\n-# Data: [Yahoo Finance](<https://finance.yahoo.com/quote/BTC-USD>) · [Crypto.com](<https://crypto.com/exchange/trade/BTC_USD>)\n-# Educational market commentary, not financial advice.",
+   "refs": [
+    "Crypto.com Exchange. (2027). *BTC_USD and ETH_USD tickers* [Data set]. Retrieved January 2, 2027, from https://crypto.com/exchange",
+    "Yahoo Finance. (2027). *Daily crypto, index and stock prices* [Data set]. Retrieved January 2, 2027, from https://finance.yahoo.com/"
+   ]
+  },
   {
    "channel": "us-markets",
    "date": "2027-01-02",
