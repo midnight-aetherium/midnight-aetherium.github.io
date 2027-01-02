@@ -2,6 +2,17 @@
  "month": "2027-01",
  "items": [
   {
+   "channel": "fundamentals",
+   "date": "2027-01-02",
+   "stamp": "2027-01-02_0959",
+   "text": "## 📑 Weekly fundamentals — Sat Jan 02\n**Bottom line:** A quiet week for company report cards: no US or PSEi stock gained or lost a star. Over half the US tech/AI list still scores 4/4, while most of the PSEi sits at 2–3 stars.\n**US top scores (4/4):** AAPL, ANET, ASML, AVGO, GOOGL, LRCX, META, MSFT, MU, NFLX, NVDA, PLTR, TSM · **3/4:** AMAT, AMZN, ARM, CRM, MRVL, NOW, ORCL, SMCI, VRT\n**PH top scores:** DMC, MONDE, SCC (4/4) · banks BDO, BPI, CBC (3/3, banks are scored out of 3)\n**Flags:**\n- Data may be one quarterly report behind: AVGO, NVDA, AMAT, CRM, MRVL, DELL (a cross-check shows Nvidia has already reported a newer quarter)\n- Sales up but operating profit down (costs rising faster): META, NOW · PH: AC, AEV, BPI, CNPF, MBT, ACEN, JGS, TEL\n- CRM: a one-off gain made profit look bigger than the core business earned\n**What changed vs last week:** no score changes in either market.\n-# Data: [Yahoo Finance](<https://finance.yahoo.com/quote/%5EGSPC>) · [PSE Edge](<https://edge.pse.com.ph/>) · [FMP](<https://site.financialmodelingprep.com/>)\n-# Educational market commentary, not financial advice.",
+   "refs": [
+    "Financial Modeling Prep. (2027). *Quarterly income statements for selected US watchlist companies* [Data set]. Retrieved January 2, 2027, from https://site.financialmodelingprep.com/",
+    "Philippine Stock Exchange. (2027). *PSE Edge company disclosures and financial reports (PSEi 30 and GCASH)* [Data set]. Retrieved January 2, 2027, from https://edge.pse.com.ph/",
+    "Yahoo Finance. (2027). *Quarterly and trailing financial statements for the US tech/AI watchlist* [Data set]. Retrieved January 2, 2027, from https://finance.yahoo.com/"
+   ]
+  },
+  {
    "channel": "crypto-weekend",
    "date": "2027-01-02",
    "stamp": "2027-01-02_0806",
